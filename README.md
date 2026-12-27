@@ -20,10 +20,10 @@
 
 PWA 설치와 오프라인 기능은 https 주소에서만 돼요.
 
-1. GitHub에 **공개(Public)** 저장소를 만들어요 (예: `my-kanji`). 무료 계정에서는 공개 저장소만 Pages를 쓸 수 있어요.
+1. GitHub에 **공개(Public)** 저장소를 만들어요 (예: `nihongo-kanji`). 무료 계정에서는 공개 저장소만 Pages를 쓸 수 있어요.
 2. 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 골라요.
 3. 이 폴더를 올려요 (`git push`). 올릴 때마다 **Actions** 탭에서 배포가 1~2분 돌아요.
-4. `https://<GitHub 아이디>.github.io/my-kanji/` 주소를 휴대폰에서 열고 설치해요.
+4. `https://<GitHub 아이디>.github.io/nihongo-kanji/` 주소를 휴대폰에서 열고 설치해요.
    - 아이폰: Safari → 공유 버튼 → "홈 화면에 추가"
    - 안드로이드: Chrome → "설치" 버튼, 또는 메뉴(⋮) → "앱 설치"
 
