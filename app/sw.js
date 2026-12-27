@@ -1,7 +1,7 @@
 /* 오프라인용 서비스 워커.
    VERSION 은 kanji-data/tools/build_app_data.py 가 앱 파일 내용으로 자동으로 정해요.
    파일이 바뀌면 VERSION 이 바뀌고, 휴대폰은 앱을 열 때 새 파일을 받아 한 번 새로고침해요. */
-const VERSION = 'v-70e1a5b3d5';
+const VERSION = 'v-3bae21fb81';
 const CACHE = 'kanji-pwa-' + VERSION;
 const ASSETS = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',

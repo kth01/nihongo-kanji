@@ -147,7 +147,10 @@ def korean_word(w):
         rs = lh_word.get(cand)
         if not rs: continue
         good = [r for r in rs if consistent(cand, r)]
-        if good: return good[0]
+        if good:
+            # libhangul 목록에는 녀자·리해처럼 두음법칙을 안 지킨 꼴도 있어서 첫 글자를 고쳐요 (여자·이해)
+            d = dueum(good[0][0])
+            return (min(d) + good[0][1:]) if d else good[0]
     return None
 
 ko_over = {}
