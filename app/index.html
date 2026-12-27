@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c4442c">
+<meta name="description" content="일본 상용한자 2,136자 사전 · 한국 훈음 · 획순 애니메이션 · 따라 쓰기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="한자사전">
+<title>나의 한자 사전</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 홈: 검색 + 목록 -->
+  <section id="home" class="view">
+    <header class="top">
+      <div class="brand">
+        <span class="seal" lang="ja">字</span>
+        <h1>나의 한자 사전</h1>
+        <a href="#/about" class="icon-btn" aria-label="앱 정보">ⓘ</a>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="한자 · 훈음(날 일) · 읽기(にち) · 영어" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="한자 검색">
+        <button id="clearQ" class="clear" hidden aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="학년 필터"></div>
+    </header>
+
+    <div class="install" id="install" hidden>
+      <span id="installText"></span>
+      <button class="btn small primary" id="installBtn">설치</button>
+      <button class="icon-btn small" id="installClose" aria-label="닫기">×</button>
+    </div>
+
+    <!-- 오늘의 문제 + 진도 -->
+    <div class="qcard" id="qCard">
+      <div class="qc-head">
+        <div><div class="qc-title">오늘의 문제</div><div class="qc-sub" id="qcSub"></div></div>
+        <div class="streak" id="qcStreak"></div>
+      </div>
+      <button class="btn primary qc-start" id="qcStart">시작하기 · 7문제</button>
+      <div class="prog">
+        <div class="prog-label"><span id="progLabel"></span><span id="progNum"></span></div>
+        <div class="prog-bar"><i id="progFill"></i></div>
+      </div>
+    </div>
+
+    <div id="recentWrap" hidden>
+      <div class="sec-title">최근 본 한자</div>
+      <div class="recent" id="recent"></div>
+    </div>
+    <div class="sec-title" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div id="sentinel" aria-hidden="true"></div>
+    <div class="empty" id="empty" hidden>찾는 한자가 없어요.<br><small>한자, 한국 훈음, 일본어 읽기, 영어 뜻으로 찾을 수 있어요.</small></div>
+  </section>
+
+  <!-- 상세: 획순 + 정보 -->
+  <section id="detail" class="view" hidden>
+    <header class="bar">
+      <button class="icon-btn" id="back" aria-label="뒤로">‹</button>
+      <div class="bar-title"><span lang="ja" id="dKanji"></span><span id="dHun"></span></div>
+    </header>
+
+    <div class="board-card" id="boardCard">
+      <div class="seg" id="modeSeg">
+        <button data-mode="watch" class="on">획순 보기</button>
+        <button data-mode="trace">따라 쓰기<span class="best" id="dBest"></span></button>
+      </div>
+      <div class="board-wrap" id="boardWrap">
+        <svg id="board" viewBox="0 0 109 109" aria-label="획순 판">
+          <g class="guide">
+            <rect x="0.8" y="0.8" width="107.4" height="107.4" rx="3"/>
+            <path class="diag" d="M0.8 0.8L108.2 108.2M108.2 0.8L0.8 108.2"/>
+            <path class="cross" d="M54.5 0.8V108.2M0.8 54.5H108.2"/>
+          </g>
+          <g id="gOutline"></g>
+          <g id="gInk"></g>
+          <g id="gHint"></g>
+          <g id="gUser"></g>
+          <g id="gNums"></g>
+        </svg>
+        <div class="toast" id="toast"></div>
+      </div>
+      <div class="dots" id="dots"></div>
+
+      <div class="controls" id="watchCtl">
+        <button class="btn" id="bRestart" aria-label="처음으로">⏮</button>
+        <button class="btn" id="bPrev" aria-label="이전 획">‹</button>
+        <button class="btn primary" id="bPlay">▶ 재생</button>
+        <button class="btn" id="bNext" aria-label="다음 획">›</button>
+      </div>
+      <div class="controls sub" id="watchCtl2">
+        <button class="btn small" id="bSpeed">속도: 보통</button>
+        <button class="btn small toggle" id="bNums">획 번호</button>
+      </div>
+      <div class="controls" id="traceCtl" hidden>
+        <button class="btn" id="bRetry">↺ 다시 쓰기</button>
+        <button class="btn" id="bHint">💡 힌트</button>
+        <button class="btn toggle" id="bOutline">윤곽선</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="card info">
+      <div class="hun-row"><div class="big-hun" id="iHun"></div><span class="badge" id="iBadge" hidden>제안 훈음</span></div>
+      <div class="note" id="iNote"></div>
+      <dl class="readings">
+        <dt>영어</dt><dd id="iEn" class="en"></dd>
+        <dt>한국음</dt><dd id="iKo" class="en"></dd>
+      </dl>
+      <div class="meta" id="iMeta"></div>
+    </div>
+
+    <div class="card" id="wordsCard">
+      <div class="sec-title tight">읽기와 단어 <span class="hint-text">누르면 발음을 들려줘요</span></div>
+      <div id="iWords"></div>
+      <p class="foot" id="wordsFoot" hidden>회색 영어 뜻은 아직 한국어로 옮기지 않은 단어예요.</p>
+    </div>
+
+    <div class="card" id="partsCard">
+      <div class="sec-title tight">구성 부품</div>
+      <div class="parts" id="iParts"></div>
+    </div>
+
+    <details class="card" id="allCard">
+      <summary>전체 훈음 보기</summary>
+      <div id="iAll"></div>
+    </details>
+
+    <nav class="pager">
+      <button class="btn" id="pPrev"></button>
+      <button class="btn" id="pNext"></button>
+    </nav>
+  </section>
+
+  <!-- 오늘의 문제 -->
+  <section id="quiz" class="view" hidden>
+    <header class="bar">
+      <button class="icon-btn" id="qBack" aria-label="뒤로">‹</button>
+      <div class="bar-title">오늘의 문제</div>
+      <span class="qnum" id="qNum"></span>
+    </header>
+    <div class="qdots" id="qDots"></div>
+    <div id="qMain">
+      <div class="card qbox" id="qBox"></div>
+      <!-- 백지 쓰기 문제일 때 상세 화면의 획순 판을 여기로 옮겨 와요 -->
+      <div id="qWrite" hidden>
+        <div id="qWriteCtl">
+          <div class="controls">
+            <button class="btn" id="qHint">💡 힌트</button>
+            <button class="btn" id="qGiveUp">모르겠어요</button>
+          </div>
+          <p class="qwnote">실수 2번까지는 맞은 걸로 쳐요 · 힌트를 보면 실수 1번</p>
+        </div>
+      </div>
+      <div class="card qfeed" id="qFeed" hidden></div>
+      <button class="btn primary qnext" id="qNext" hidden>다음 ›</button>
+    </div>
+    <div id="qResult" hidden></div>
+  </section>
+
+  <!-- 앱 정보 -->
+  <section id="about" class="view" hidden>
+    <header class="bar">
+      <button class="icon-btn" id="aboutBack" aria-label="뒤로">‹</button>
+      <div class="bar-title">앱 정보</div>
+    </header>
+    <div class="card prose">
+      <h2>나의 한자 사전</h2>
+      <p>일본 상용한자 2,136자를 한국 훈음과 함께 찾아보고, 일본 획순을 보고 따라 쓰는 앱이에요.</p>
+      <p id="aStatus" class="status-line"></p>
+      <p id="aProgress"></p>
+      <button class="btn small" id="aReset">학습 기록 지우기</button>
+    </div>
+    <div class="card prose">
+      <h3>사용법</h3>
+      <ul>
+        <li><b>검색</b>: 한자(日本처럼 여러 글자도 돼요), 훈음(날 일 · 날 · 일), 일본어 읽기(にち · ひ), 영어(sun)</li>
+        <li><b>읽기와 단어</b>: 음독·훈독마다 자주 쓰는 단어를 후리가나와 한국어 뜻으로 보여 줘요. 누르면 발음을 들려줘요</li>
+        <li><b>획순 보기</b>: 재생, 한 획씩 앞뒤로 보기</li>
+        <li><b>따라 쓰기</b>: 윤곽 위에 손가락으로 한 획씩. 3번 틀리면 힌트가 나와요. 다 쓰면 별 1~3개</li>
+        <li><b>오늘의 문제</b>: 하루 7문제(읽기·뜻·한자 고르기 5 + 윤곽 없이 쓰는 백지 쓰기 2). 오답 노트에서 다시 볼 날이 된 한자 → 최근 본 한자 → 따라 쓰기를 끝낸 한자 → 초1부터 차례로 골라요</li>
+        <li><b>오답 노트</b>: 문제에서 틀리거나 따라 쓰기에서 별 1개를 받은 한자가 모여요. 다음 날 다시 나오고, 두 번 연속 맞히면 빠져요. 홈의 "오답" 버튼으로 모아 볼 수 있어요</li>
+        <li><b>연속 학습일</b>: 하루에 한 세트를 끝내면 1일씩 늘어요. 하루를 건너뛰면 1일부터 다시 세요</li>
+        <li>읽기 칸을 누르면 일본어 발음을 들려줘요 (휴대폰에 일본어 음성이 있을 때)</li>
+        <li><b>학년</b>: 일본 학교에서 배우는 때예요. 초1~초6은 초등학교 학년별 한자 1,026자, 중·고는 중학교·고등학교에서 배우는 나머지 1,110자예요</li>
+      </ul>
+    </div>
+    <div class="card prose small-print">
+      <h3>데이터 출처</h3>
+      <ul>
+        <li>획순: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> © Ulrich Apel, CC BY-SA 3.0</li>
+        <li>한자 정보: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> © EDRDG, CC BY-SA 4.0</li>
+        <li>한국 훈음: <a href="https://github.com/libhangul/libhangul" target="_blank" rel="noopener">libhangul</a> hanja.txt © Choe Hwanjin, BSD</li>
+        <li>이체자 연결: <a href="https://www.unicode.org/charts/unihan.html" target="_blank" rel="noopener">Unihan</a> © Unicode, Inc.</li>
+        <li>예시 단어: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener">JMdict</a> © EDRDG, CC BY-SA 4.0</li>
+        <li>단어 후리가나: <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a>, CC BY-SA</li>
+      </ul>
+      <p>이 앱의 한자 데이터는 위 자료를 합쳐 고친 것이라 CC BY-SA 조건을 따라요.</p>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

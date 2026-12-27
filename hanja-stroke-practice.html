@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한자 획순 연습</title>
+<style>
+  :root{
+    --paper:#f4efe4; --card:#fffdf8; --ink:#1d1a16; --muted:#7a7166; --line:#e4dccb;
+    --accent:#c4442c; --accent-soft:#f6e1d9; --ok:#2f7d5b; --outline:#ebe4d6;
+    --serif:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","Batang","BatangChe","Songti SC",serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.45}
+  button{font:inherit;color:inherit}
+
+  header{max-width:1100px;margin:0 auto;padding:28px 20px 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h1{margin:0;font-size:25px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+  .seal{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--accent);color:#fff;border-radius:7px;font-family:var(--serif);font-size:23px;font-weight:700}
+  .sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+  .progress{font-size:14px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+  .progress b{color:var(--accent);font-size:16px}
+
+  .layout{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+
+  .char-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:sticky;top:16px}
+  .char-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .char-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px -10px rgba(80,50,20,.4)}
+  .char-btn.active{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+  .char-btn .hz{font-family:var(--serif);font-size:36px;line-height:1.1;font-weight:600}
+  .char-btn .hn{font-size:13px;color:var(--muted)}
+  .char-btn .st{position:absolute;top:6px;right:8px;font-size:11px;color:var(--accent);letter-spacing:-1px}
+
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px -22px rgba(70,45,20,.35)}
+  .stage-body{display:grid;grid-template-columns:minmax(0,460px) minmax(250px,1fr);gap:24px;align-items:start}
+
+  .tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:16px}
+  .tabs button{border:0;background:transparent;padding:8px 18px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted)}
+  .tabs button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  .board-wrap{position:relative;width:100%;aspect-ratio:1;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+  #board{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+  .tracing #board{cursor:crosshair}
+  .guide .frame{fill:none;stroke:#e3b9ad;stroke-width:6}
+  .guide .cross{stroke:#ebc6bb;stroke-width:3;stroke-dasharray:18 14}
+  .guide .diag{stroke:#f2ddd6;stroke-width:3;stroke-dasharray:12 16}
+  .outline{fill:var(--outline);transition:opacity .25s}
+  .tracing .outline{fill:#e4d9c6}
+  .stroke-fill{opacity:0;fill:var(--ink);transition:fill .6s ease}
+  .brush{fill:none;stroke-width:230;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+  .brush.hint{transition:opacity .8s}
+  .brush.fade{opacity:0}
+  .user{fill:none;stroke:#3a3229;stroke-opacity:.78;stroke-width:38;stroke-linecap:round;stroke-linejoin:round;transition:opacity .45s,stroke .15s}
+  .user.bad{stroke:var(--accent)}
+  .user.fade,.user.ok{opacity:0}
+  .num circle{fill:#fff;fill-opacity:.94;stroke:var(--accent);stroke-width:5}
+  .num text{font:700 42px system-ui,sans-serif;fill:var(--accent);text-anchor:middle;dominant-baseline:central}
+  .num.done circle{fill:var(--accent);fill-opacity:1}
+  .num.done text{fill:#fff}
+  .num.current circle{stroke-width:11}
+  .board-wrap.celebrate{animation:pop .7s ease}
+  .board-wrap.celebrate .stroke-fill{fill:var(--accent)!important}
+  @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
+
+  .toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);background:var(--ink);color:#fff;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:var(--accent)}
+  .toast.ok{background:var(--ok)}
+
+  .strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .thumb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:1.5px solid transparent;border-radius:10px;background:transparent;cursor:pointer;font-size:11px;color:var(--muted)}
+  .thumb svg{width:44px;height:44px;display:block}
+  .thumb .tb{fill:#fff;stroke:var(--line);stroke-width:24}
+  .thumb.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+
+  .info{display:flex;gap:16px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  .info-char{font-family:var(--serif);font-size:68px;line-height:1;font-weight:600;width:88px;height:88px;display:grid;place-items:center;background:var(--paper);border-radius:14px;flex:none}
+  .hunum{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:13px;margin-top:2px}
+  .words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .word{font-size:13px;white-space:nowrap;background:var(--paper);border-radius:7px;padding:3px 8px}
+  .word span{font-family:var(--serif);font-weight:600;margin-right:4px}
+
+  .label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:14px 0 8px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s}
+  .btn:hover{border-color:#cfc4ae;background:#fffaf0}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#3a332b}
+  .btn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.accent:hover{background:#a93824}
+  .btn.wide{min-width:104px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .seg button{white-space:nowrap;border:0;background:transparent;padding:8px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.active{background:var(--ink);color:#fff}
+  .check{display:inline-flex;align-items:center;gap:7px;font-size:14px;cursor:pointer;user-select:none}
+  .check input{width:17px;height:17px;accent-color:var(--accent)}
+
+  .status{margin-top:18px;padding:14px 16px;background:var(--paper);border-radius:12px;font-size:14px}
+  .status strong{font-size:16px}
+  .dots{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+  .dots i{width:22px;height:6px;border-radius:3px;background:#ddd3c1}
+  .dots i.on{background:var(--ink)}
+  .dots i.now{background:var(--accent)}
+  .stars{color:var(--accent);font-size:20px;letter-spacing:2px}
+  .kbd{font-size:12px;color:var(--muted);margin-top:12px}
+  kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff}
+
+  footer{max-width:1100px;margin:0 auto;padding:0 20px 32px;color:var(--muted);font-size:12px}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .char-list{position:static;grid-template-columns:repeat(5,1fr)}
+    .char-btn{padding:8px 2px 6px}
+    .char-btn .hz{font-size:28px}
+    .char-btn .hn{font-size:11px}
+    .char-btn .st{font-size:8px;top:3px;right:4px}
+    .char-btn{padding-top:12px}
+    .stage-body{grid-template-columns:1fr}
+    .board-col{max-width:480px;margin:0 auto;width:100%}
+    .kbd{display:none}
+  }
+  @media (max-width:420px){
+    .stage{padding:14px}
+    .info-char{width:70px;height:70px;font-size:52px}
+    .hunum{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1><span class="seal">字</span>한자 획순 연습</h1>
+    <p class="sub">상용한자 10자 · 획순 애니메이션을 보고, 직접 손가락이나 마우스로 따라 써 보세요.</p>
+  </div>
+  <div class="progress">따라 쓰기 완성 <b id="doneCount">0</b> / 10</div>
+</header>
+
+<main class="layout">
+  <nav class="char-list" id="charList" aria-label="한자 목록"></nav>
+
+  <section class="stage">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-mode="watch" class="active">획순 보기</button>
+      <button role="tab" data-mode="trace">따라 쓰기</button>
+    </div>
+
+    <div class="stage-body">
+      <div class="board-col">
+        <div class="board-wrap" id="boardWrap">
+          <svg id="board" viewBox="0 0 1024 1024" aria-label="획순 판">
+            <defs id="clipDefs"></defs>
+            <g class="guide">
+              <rect class="frame" x="6" y="6" width="1012" height="1012" rx="18"/>
+              <path class="diag" d="M6 6L1018 1018M1018 6L6 1018"/>
+              <path class="cross" d="M512 6V1018M6 512H1018"/>
+            </g>
+            <g id="charG" transform="translate(0,900) scale(1,-1)">
+              <g id="outlineG"></g>
+              <g id="inkG"></g>
+              <g id="hintG"></g>
+              <g id="userG"></g>
+            </g>
+            <g id="numG"></g>
+          </svg>
+          <div class="toast" id="toast"></div>
+        </div>
+        <div class="strip" id="strip" aria-label="획별 단계"></div>
+      </div>
+
+      <div class="side">
+        <div class="info">
+          <div class="info-char" id="infoChar"></div>
+          <div>
+            <div class="hunum" id="infoHun"></div>
+            <div class="meta" id="infoMeta"></div>
+            <div class="words" id="infoWords"></div>
+          </div>
+        </div>
+
+        <div id="watchControls">
+          <div class="label">재생</div>
+          <div class="row">
+            <button class="btn" id="btnRestart" title="처음으로">⏮ 처음</button>
+            <button class="btn" id="btnPrev" title="이전 획">‹ 이전</button>
+            <button class="btn primary wide" id="btnPlay">▶ 재생</button>
+            <button class="btn" id="btnNext" title="다음 획">다음 ›</button>
+          </div>
+          <div class="label">속도</div>
+          <div class="row">
+            <div class="seg" id="speedSeg">
+              <button data-speed="slow">느리게</button>
+              <button data-speed="normal" class="active">보통</button>
+              <button data-speed="fast">빠르게</button>
+            </div>
+            <label class="check"><input type="checkbox" id="chkNums" checked> 획 번호</label>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn accent" id="btnGoTrace">따라 쓰기 시작 →</button>
+          </div>
+        </div>
+
+        <div id="traceControls" hidden>
+          <div class="label">따라 쓰기</div>
+          <div class="row">
+            <button class="btn" id="btnRetry">↺ 다시 쓰기</button>
+            <button class="btn" id="btnHint">💡 힌트</button>
+            <label class="check"><input type="checkbox" id="chkOutline" checked> 윤곽선</label>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn" id="btnWatch">← 획순 다시 보기</button>
+            <button class="btn accent" id="btnNextChar">다음 글자 →</button>
+          </div>
+        </div>
+
+        <div class="status" id="status"></div>
+        <div class="kbd" id="kbdHelp"><kbd>Space</kbd> 재생 · <kbd>←</kbd><kbd>→</kbd> 이전/다음 획 · <kbd>[</kbd><kbd>]</kbd> 이전/다음 글자</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  획 데이터: Make Me a Hanzi (Arphic Public License), hanzi-writer-data 배포본을 파일 안에 넣었습니다. 데이터의 획순은 중국 표준 기준이라 일부 글자는 한국 교과서 획순과 조금 다를 수 있습니다.
+</footer>
+
+<script>
+(() => {
+'use strict';
+const DATA = {"日":{"strokes":["M 349 664 Q 348 665 347 666 Q 322 687 292 696 Q 282 697 274 689 Q 270 682 279 670 Q 331 531 294 261 Q 287 216 271 169 Q 262 141 267 118 Q 277 81 291 65 Q 304 50 314 66 Q 324 79 332 102 L 339 137 Q 349 186 350 238 Q 350 316 351 391 L 352 420 Q 353 576 361 626 C 364 652 364 652 349 664 Z","M 608 120 Q 641 78 665 39 Q 675 18 688 19 Q 707 20 724 59 Q 745 104 740 157 Q 728 310 721 593 Q 720 629 738 654 Q 748 669 738 681 Q 716 703 656 730 Q 635 740 617 729 Q 512 684 349 664 C 319 660 332 620 361 626 Q 410 635 590 672 Q 624 679 640 666 Q 691 615 658 164 Q 657 163 657 159 Q 653 143 640 144 C 621 121 602 128 608 120 Z","M 351 391 Q 390 378 433 387 Q 493 399 554 411 Q 582 417 587 421 Q 596 428 591 437 Q 584 447 556 455 Q 531 461 450 435 Q 375 423 352 420 C 322 416 322 400 351 391 Z","M 332 102 Q 345 98 361 100 Q 440 115 608 120 C 638 121 661 122 640 144 Q 633 153 614 166 Q 596 178 561 170 Q 438 146 339 137 C 309 134 303 108 332 102 Z"],"medians":[[[284,684],[321,646],[328,617],[332,516],[323,261],[302,136],[302,70]],[[359,660],[374,648],[388,650],[635,703],[668,687],[690,665],[699,450],[699,159],[685,105],[688,37]],[[357,413],[369,404],[398,404],[534,432],[581,431]],[[340,106],[355,119],[432,130],[585,147],[632,143]]]},"月":{"strokes":["M 398 390 Q 410 502 412 535 L 414 566 Q 417 717 420 735 C 422 758 422 758 405 766 Q 405 767 404 767 Q 353 791 337 787 Q 316 783 334 760 Q 373 697 357 455 Q 353 356 304 239 Q 271 154 155 37 Q 140 24 137 16 Q 136 9 148 10 Q 164 11 186 26 Q 246 69 281 112 Q 333 173 363 244 Q 382 296 394 361 L 398 390 Z","M 420 735 Q 429 735 609 769 Q 631 773 637 762 Q 656 713 657 390 Q 657 128 640 101 Q 634 94 612 99 Q 581 105 549 111 Q 527 117 528 107 Q 595 55 633 16 Q 649 -3 665 -9 Q 675 -13 685 -2 Q 730 53 725 113 Q 712 321 709 657 Q 708 721 723 750 Q 736 772 723 783 Q 698 804 658 820 Q 639 827 621 820 Q 569 793 536 785 Q 493 773 405 766 C 375 763 390 730 420 735 Z","M 412 535 Q 442 529 533 542 Q 587 551 594 554 Q 603 561 599 569 Q 592 579 566 587 Q 538 594 511 583 Q 487 576 462 572 Q 440 568 414 566 C 384 564 382 540 412 535 Z","M 394 361 Q 428 351 561 374 Q 564 375 568 375 Q 590 379 594 382 Q 603 389 599 397 Q 592 407 566 415 Q 538 421 511 411 Q 484 404 456 397 Q 428 393 398 390 C 368 387 365 368 394 361 Z"],"medians":[[[339,773],[379,742],[387,685],[385,504],[366,342],[341,259],[296,169],[236,93],[184,43],[145,17]],[[415,764],[429,752],[503,762],[634,796],[666,780],[681,758],[687,291],[683,93],[664,56],[632,63],[538,104]],[[417,542],[430,550],[535,566],[588,564]],[[399,368],[413,375],[535,394],[588,392]]]},"火":{"strokes":["M 226 483 Q 254 443 285 393 Q 295 375 312 372 Q 324 369 333 381 Q 342 396 342 430 Q 342 472 235 536 Q 220 543 213 543 Q 206 540 204 526 Q 205 513 226 483 Z","M 690 568 Q 677 547 584 441 Q 571 422 592 425 Q 638 449 738 513 Q 762 532 791 543 Q 816 553 805 575 Q 789 597 759 615 Q 731 633 715 629 Q 700 628 704 612 Q 708 590 690 568 Z","M 511 382 Q 520 439 529 618 Q 530 669 548 728 Q 554 741 543 750 Q 521 769 479 785 Q 454 795 434 789 Q 410 779 430 759 Q 464 725 465 690 Q 469 500 448 374 Q 427 209 284 106 Q 244 81 186 49 Q 170 43 167 39 Q 160 32 179 29 Q 197 28 258 48 Q 301 61 365 101 Q 414 131 442 172 Q 484 232 504 341 L 511 382 Z","M 504 341 Q 597 175 715 40 Q 740 9 767 9 Q 843 13 911 17 Q 939 18 940 25 Q 941 32 910 48 Q 753 117 709 157 Q 592 268 511 382 C 493 406 489 367 504 341 Z"],"medians":[[[216,534],[299,440],[316,391]],[[714,618],[736,593],[744,571],[696,522],[587,433]],[[436,773],[475,753],[497,733],[503,713],[488,443],[470,321],[456,275],[418,195],[368,138],[279,78],[174,36]],[[513,375],[521,341],[606,223],[689,127],[745,76],[768,60],[934,25]]]},"水":{"strokes":["M 535 506 Q 538 699 560 762 Q 578 793 520 817 Q 486 836 465 830 Q 447 823 463 799 Q 485 771 486 736 Q 490 697 478 121 Q 477 97 463 88 Q 454 81 432 88 Q 407 94 382 99 Q 348 111 351 100 Q 352 93 373 78 Q 440 24 457 -5 Q 476 -41 493 -42 Q 508 -43 524 -7 Q 543 41 541 117 Q 531 294 534 470 L 535 506 Z","M 154 501 Q 141 501 139 492 Q 138 485 153 477 Q 199 452 227 461 Q 333 489 343 489 Q 359 486 347 456 Q 296 326 249 262 Q 201 190 114 119 Q 99 106 110 103 Q 120 102 141 113 Q 217 153 281 224 Q 342 288 419 454 Q 429 478 441 489 Q 456 501 447 511 Q 437 524 399 537 Q 378 549 336 530 Q 270 509 154 501 Z","M 590 446 Q 630 476 766 584 Q 787 603 814 615 Q 838 627 825 647 Q 809 666 779 681 Q 752 696 738 692 Q 723 691 729 675 Q 735 639 659 553 Q 620 508 577 459 C 557 436 566 428 590 446 Z","M 577 459 Q 555 484 535 506 C 515 528 516 494 534 470 Q 756 161 817 160 Q 898 169 967 175 Q 995 178 996 185 Q 997 192 964 205 Q 810 253 753 295 Q 690 346 590 446 L 577 459 Z"],"medians":[[[473,814],[500,795],[521,770],[508,455],[507,91],[485,42],[442,56],[371,91],[369,98],[358,98]],[[147,491],[209,482],[354,512],[381,505],[392,495],[384,459],[353,387],[280,261],[187,160],[113,110]],[[737,682],[750,671],[766,637],[721,583],[591,461],[590,452]],[[539,500],[550,465],[618,387],[729,271],[782,229],[820,207],[990,185]]]},"木":{"strokes":["M 524 533 Q 537 536 755 560 Q 768 557 779 573 Q 780 586 754 600 Q 709 627 634 603 Q 526 582 524 580 L 479 572 Q 404 563 234 546 Q 200 542 226 521 Q 265 491 291 494 Q 309 503 446 521 L 524 533 Z","M 524 580 Q 524 682 544 758 Q 559 783 532 802 Q 516 814 485 833 Q 460 851 439 834 Q 433 828 440 813 Q 474 762 476 711 Q 477 647 479 572 L 477 458 Q 474 208 466 155 Q 442 46 456 5 Q 460 -7 466 -21 Q 473 -40 481 -43 Q 488 -50 495 -41 Q 504 -37 514 -15 Q 524 10 523 44 Q 522 90 523 480 L 524 580 Z","M 446 521 Q 368 337 127 132 Q 114 119 124 117 Q 134 113 146 119 Q 276 176 403 344 Q 472 450 477 458 C 528 538 464 563 446 521 Z","M 523 480 Q 607 338 716 186 Q 737 159 774 157 Q 901 147 942 150 Q 954 151 957 157 Q 957 164 941 173 Q 773 251 721 302 Q 628 398 523 532 Q 523 533 524 533 L 524 533 C 506 558 508 506 523 480 Z"],"medians":[[[228,534],[280,522],[695,584],[728,584],[766,574]],[[453,825],[506,771],[498,218],[486,-29]],[[474,519],[459,504],[447,460],[404,389],[332,297],[244,206],[179,154],[130,124]],[[528,513],[549,470],[641,344],[749,220],[789,200],[951,159]]]},"金":{"strokes":["M 527 731 Q 536 744 543 749 Q 553 755 551 767 Q 550 779 536 794 Q 499 831 460 827 Q 450 826 452 810 Q 462 702 278 504 Q 133 378 54 318 Q 44 312 56 308 Q 134 318 278 435 Q 378 525 510 708 L 527 731 Z","M 510 708 Q 613 572 746 429 Q 768 407 804 409 Q 925 416 963 424 Q 975 428 976 433 Q 976 439 960 447 Q 798 498 739 542 Q 642 620 527 731 C 505 752 492 732 510 708 Z","M 507 430 Q 651 463 654 465 Q 663 472 659 480 Q 652 492 624 500 Q 599 506 498 475 Q 410 454 334 448 Q 298 442 323 426 Q 362 402 419 415 Q 435 419 455 420 L 507 430 Z","M 526 270 Q 668 300 674 303 Q 683 310 679 320 Q 672 332 642 341 Q 618 347 527 321 L 470 307 Q 382 291 303 285 Q 266 281 292 262 Q 334 235 391 248 Q 428 255 470 261 L 526 270 Z","M 517 58 Q 521 175 526 270 L 527 321 Q 530 408 531 408 Q 530 411 529 411 Q 519 421 507 430 C 484 449 442 447 455 420 Q 470 401 470 307 L 470 261 Q 469 185 469 52 C 469 22 516 28 517 58 Z","M 283 157 Q 305 133 329 104 Q 342 89 359 88 Q 369 87 377 101 Q 383 116 377 148 Q 370 179 283 208 Q 267 212 260 211 Q 254 207 255 194 Q 258 182 283 157 Z","M 644 225 Q 623 198 556 134 Q 544 118 562 120 Q 583 129 680 177 Q 699 190 724 197 Q 746 204 738 223 Q 728 242 703 258 Q 681 274 669 273 Q 656 273 659 260 Q 660 241 644 225 Z","M 469 52 Q 336 39 179 24 Q 155 23 172 3 Q 187 -13 207 -19 Q 229 -26 248 -22 Q 489 35 803 15 Q 803 16 806 15 Q 828 14 834 24 Q 841 37 823 52 Q 766 97 724 89 Q 645 76 517 58 L 469 52 Z"],"medians":[[[463,815],[488,786],[495,764],[446,673],[357,553],[292,482],[237,433],[135,357],[60,314]],[[529,721],[529,708],[608,621],[722,509],[774,467],[790,458],[836,449],[967,432]],[[326,438],[346,432],[393,432],[596,476],[649,475]],[[295,275],[317,268],[365,267],[535,295],[630,318],[669,312]],[[462,420],[497,394],[500,335],[494,84],[474,61]],[[264,203],[341,143],[358,108]],[[667,264],[688,224],[562,128]],[[175,14],[230,2],[435,30],[734,54],[770,49],[821,31]]]},"土":{"strokes":["M 535 428 Q 602 441 673 451 Q 739 464 749 472 Q 759 481 755 490 Q 748 505 715 514 Q 681 523 647 511 Q 592 495 537 481 L 483 470 Q 395 454 293 449 Q 251 445 280 424 Q 320 397 409 409 Q 445 415 483 420 L 535 428 Z","M 521 151 Q 528 293 535 428 L 537 481 Q 538 595 566 720 Q 570 733 546 751 Q 504 773 475 779 Q 456 783 446 773 Q 436 763 447 746 Q 481 694 481 658 Q 484 567 483 470 L 483 420 Q 480 290 471 145 C 469 115 520 121 521 151 Z","M 471 145 Q 314 130 132 111 Q 107 110 125 87 Q 162 50 211 60 Q 452 121 842 114 Q 875 113 903 112 Q 928 111 935 122 Q 942 137 922 154 Q 847 212 795 192 Q 689 176 521 151 L 471 145 Z"],"medians":[[[283,438],[312,430],[379,430],[486,445],[692,487],[741,485]],[[461,760],[517,714],[518,685],[498,173],[476,153]],[[129,99],[188,87],[378,115],[818,156],[866,149],[922,129]]]},"山":{"strokes":["M 536 209 Q 546 407 552 587 Q 556 633 562 664 Q 569 691 574 710 Q 578 723 554 740 Q 512 762 484 767 Q 465 771 456 760 Q 447 751 457 734 Q 488 688 489 655 Q 499 444 488 200 C 487 170 534 179 536 209 Z","M 796 244 Q 657 232 536 209 L 488 200 Q 379 182 284 155 Q 256 148 263 180 Q 267 253 272 329 Q 275 357 263 373 Q 220 416 190 409 Q 178 403 188 382 Q 224 309 215 236 Q 211 166 182 133 Q 161 112 170 96 Q 183 78 203 66 Q 219 57 230 67 Q 243 83 283 99 Q 440 151 606 182 Q 757 210 789 197 C 819 193 826 247 796 244 Z","M 789 197 Q 783 166 774 145 Q 756 118 785 55 Q 795 36 809 49 Q 837 73 846 173 Q 868 386 890 427 Q 900 443 889 460 Q 867 479 831 501 Q 816 510 802 503 Q 793 499 796 484 Q 823 435 796 244 L 789 197 Z"],"medians":[[[472,748],[525,700],[514,235],[493,208]],[[196,398],[217,379],[239,340],[243,263],[233,126],[282,127],[380,155],[575,197],[710,218],[772,221],[788,237]],[[810,490],[826,477],[849,433],[798,57]]]},"人":{"strokes":["M 475 485 Q 547 653 563 683 Q 573 695 565 708 Q 558 721 519 742 Q 491 757 480 754 Q 462 750 465 730 Q 484 537 292 308 Q 280 296 269 284 Q 212 217 68 102 Q 58 92 66 89 Q 76 86 90 92 Q 190 138 274 210 Q 380 294 462 456 L 475 485 Z","M 462 456 Q 480 423 575 292 Q 666 171 733 101 Q 764 67 793 69 Q 881 75 958 79 Q 991 80 992 89 Q 993 98 956 112 Q 772 178 740 205 Q 617 304 490 466 Q 481 476 475 485 C 457 509 447 482 462 456 Z"],"medians":[[[483,736],[508,702],[511,678],[473,552],[408,416],[328,303],[271,244],[144,139],[72,95]],[[474,477],[477,459],[490,439],[571,333],[691,200],[753,145],[798,119],[986,90]]]},"大":{"strokes":["M 494 476 Q 542 485 795 501 Q 817 502 822 512 Q 826 525 808 540 Q 750 580 707 569 Q 631 550 500 522 L 436 509 Q 331 490 213 469 Q 189 465 208 447 Q 241 420 294 432 Q 357 453 431 465 L 494 476 Z","M 487 437 Q 491 456 494 476 L 500 522 Q 510 711 528 763 Q 534 776 523 786 Q 501 805 459 822 Q 434 832 414 825 Q 390 816 410 796 Q 444 762 444 726 Q 445 602 436 509 L 431 465 Q 398 275 310 179 Q 303 173 297 166 Q 251 118 148 55 Q 133 48 130 43 Q 124 36 144 34 Q 195 34 300 104 Q 385 173 414 218 Q 444 266 480 396 L 487 437 Z","M 480 396 Q 501 357 575 245 Q 657 124 718 56 Q 746 22 774 22 Q 856 28 928 32 Q 959 33 959 41 Q 960 50 927 66 Q 753 144 719 174 Q 614 267 500 419 Q 493 429 487 437 C 469 461 465 422 480 396 Z"],"medians":[[[210,458],[268,453],[514,503],[719,534],[770,529],[810,517]],[[416,810],[444,799],[482,759],[469,518],[448,394],[426,320],[386,231],[361,196],[307,140],[202,67],[138,41]],[[486,430],[500,393],[576,284],[660,182],[722,118],[774,77],[953,42]]]}};
+
+const CHARS = [
+  {c:'日', hun:'날', eum:'일', rad:'日', words:[['日記','일기'],['生日','생일']]},
+  {c:'月', hun:'달', eum:'월', rad:'月', words:[['月光','월광'],['正月','정월']]},
+  {c:'火', hun:'불', eum:'화', rad:'火', words:[['火山','화산'],['火災','화재']]},
+  {c:'水', hun:'물', eum:'수', rad:'水', words:[['水泳','수영'],['生水','생수']]},
+  {c:'木', hun:'나무', eum:'목', rad:'木', words:[['木材','목재'],['植木','식목']]},
+  {c:'金', hun:'쇠', eum:'금', rad:'金', words:[['黃金','황금'],['金曜日','금요일']], note:'성씨로 쓸 때는 김'},
+  {c:'土', hun:'흙', eum:'토', rad:'土', words:[['土地','토지'],['國土','국토']]},
+  {c:'山', hun:'메', eum:'산', rad:'山', words:[['山林','산림'],['登山','등산']]},
+  {c:'人', hun:'사람', eum:'인', rad:'人', words:[['人間','인간'],['主人','주인']]},
+  {c:'大', hun:'큰', eum:'대', rad:'大', words:[['大學','대학'],['大韓','대한']]},
+];
+
+const NS = 'http://www.w3.org/2000/svg';
+const INK = '#1d1a16', ACCENT = '#c4442c', HINT = '#eba493', THUMB_OFF = '#e9e2d4';
+const SPEEDS = {slow:1.75, normal:1, fast:0.5};
+const STORE_KEY = 'hanja-stroke-progress-v1';
+const $ = s => document.querySelector(s);
+
+const board = $('#board'), boardWrap = $('#boardWrap'), charG = $('#charG');
+const outlineG = $('#outlineG'), inkG = $('#inkG'), hintG = $('#hintG'), userG = $('#userG');
+const numG = $('#numG'), clipDefs = $('#clipDefs'), strip = $('#strip'), statusEl = $('#status');
+
+const state = {idx:0, mode:'watch', speed:'normal', showNums:true, showOutline:true};
+let strokes = [], thumbs = [], n = 0, runId = 0;
+// watch mode
+let shown = 0, playing = false, animIdx = null;
+// trace mode
+let tk = 0, mistakes = 0, missOnStroke = 0, traceDone = false, drawing = null;
+let progress = loadProgress();
+
+/* ---------- geometry ---------- */
+const dist = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const mean = arr => arr.reduce((s,v)=>s+v,0) / (arr.length || 1);
+function polyLen(p){ let L = 0; for (let i=1;i<p.length;i++) L += dist(p[i-1],p[i]); return L; }
+function distToSeg(p,a,b){
+  const dx=b[0]-a[0], dy=b[1]-a[1], l2=dx*dx+dy*dy;
+  const t = l2 ? clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l2, 0, 1) : 0;
+  return Math.hypot(p[0]-a[0]-t*dx, p[1]-a[1]-t*dy);
+}
+function distToPoly(p,poly){
+  if (poly.length === 1) return dist(p, poly[0]);
+  let m = Infinity;
+  for (let i=1;i<poly.length;i++) m = Math.min(m, distToSeg(p, poly[i-1], poly[i]));
+  return m;
+}
+function resample(poly,k){
+  const L = polyLen(poly);
+  if (L === 0) return Array.from({length:k}, () => poly[0]);
+  const out = []; let seg = 1, acc = 0;
+  for (let j=0;j<k;j++){
+    const target = L*j/(k-1);
+    while (seg < poly.length-1 && acc + dist(poly[seg-1],poly[seg]) < target){ acc += dist(poly[seg-1],poly[seg]); seg++; }
+    const a = poly[seg-1], b = poly[seg], sl = dist(a,b) || 1, t = clamp((target-acc)/sl, 0, 1);
+    out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]);
+  }
+  return out;
+}
+function extend(med, amt=40){
+  if (med.length < 2) return med;
+  const ext = (p,q) => { const d = dist(p,q)||1; return [p[0]+(p[0]-q[0])/d*amt, p[1]+(p[1]-q[1])/d*amt]; };
+  return [ext(med[0],med[1]), ...med, ext(med[med.length-1], med[med.length-2])];
+}
+const polyD = p => 'M' + p.map(q => q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+
+/* ---------- helpers ---------- */
+function mk(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function sleep(ms, token){ return new Promise(r => setTimeout(() => r(token === runId), ms)); }
+const durOf = s => clamp(s.L * 0.85, 320, 1100) * SPEEDS[state.speed];
+const gapOf = () => 260 * SPEEDS[state.speed];
+const starStr = v => v ? '★'.repeat(v) + '☆'.repeat(3-v) : '';
+function loadProgress(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } }
+function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch {} }
+
+let toastTimer;
+function toast(msg, kind='', ms=1400){
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'toast show ' + kind;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast ' + kind; }, ms);
+}
+
+/* ---------- stroke drawing ---------- */
+function setDash(path, d, L){
+  if (d <= 0.5){ path.style.visibility = 'hidden'; return; }
+  path.style.visibility = 'visible';
+  path.style.strokeDasharray = `${d} ${L + 4000}`;
+}
+function animate(path, L, color, ms, token){
+  return new Promise(res => {
+    path.style.stroke = color;
+    const t0 = performance.now();
+    const f = t => {
+      if (token !== runId) return res(false);
+      const p = Math.min(1, (t - t0) / ms);
+      const e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+      setDash(path, e * L, L);
+      if (p < 1) requestAnimationFrame(f); else res(true);
+    };
+    requestAnimationFrame(f);
+  });
+}
+function showFull(s, fromColor){
+  if (fromColor){
+    s.fill.style.transition = 'none';
+    s.fill.style.fill = fromColor;
+    s.fill.style.opacity = 1;
+    s.fill.getBoundingClientRect();
+    s.fill.style.transition = '';
+  }
+  s.fill.style.fill = INK;
+  s.fill.style.opacity = 1;
+  s.brush.style.visibility = 'hidden';
+}
+function hideStroke(s){ s.fill.style.opacity = 0; s.brush.style.visibility = 'hidden'; }
+
+/* ---------- build ---------- */
+function selectChar(i){
+  state.idx = (i + CHARS.length) % CHARS.length;
+  runId++; playing = false; animIdx = null; drawing = null;
+  const ch = CHARS[state.idx], d = DATA[ch.c];
+  n = d.strokes.length;
+  [outlineG, inkG, hintG, userG, numG, clipDefs].forEach(g => g.replaceChildren());
+  strokes = d.strokes.map((sd, k) => {
+    mk('path', {d:sd, class:'outline'}, outlineG);
+    const cp = mk('clipPath', {id:'clip'+k}, clipDefs);
+    mk('path', {d:sd}, cp);
+    const fill = mk('path', {d:sd, class:'stroke-fill'}, inkG);
+    const ext = extend(d.medians[k]);
+    const dAttr = polyD(ext);
+    const brush = mk('path', {d:dAttr, class:'brush', 'clip-path':`url(#clip${k})`}, inkG);
+    return {k, fill, brush, dAttr, med:d.medians[k], L:polyLen(ext)};
+  });
+  buildNumbers(); buildStrip(); renderInfo(); renderList();
+  enterMode(state.mode, true);
+}
+
+function buildNumbers(){
+  strokes.forEach((s, k) => {
+    const m = s.med; let [x, y] = m[0];
+    if (m.length > 1){
+      const [x2, y2] = m[1], d = Math.hypot(x2-x, y2-y) || 1;
+      x -= (x2-x)/d*48; y -= (y2-y)/d*48;
+    }
+    const sx = clamp(x, 44, 980), sy = clamp(900 - y, 44, 980);
+    const g = mk('g', {class:'num'}, numG);
+    mk('circle', {cx:sx, cy:sy, r:36}, g);
+    const t = mk('text', {x:sx, y:sy+2}, g);
+    t.textContent = k + 1;
+    s.num = g;
+  });
+}
+
+function buildStrip(){
+  strip.replaceChildren();
+  const paths = DATA[CHARS[state.idx].c].strokes;
+  thumbs = strokes.map((s, k) => {
+    const b = document.createElement('button');
+    b.className = 'thumb'; b.title = `${k+1}번째 획까지 보기`;
+    const svg = mk('svg', {viewBox:'0 0 1024 1024', 'aria-hidden':'true'});
+    mk('rect', {class:'tb', x:12, y:12, width:1000, height:1000, rx:60}, svg);
+    const g = mk('g', {transform:'translate(0,900) scale(1,-1)'}, svg);
+    paths.forEach((pd, j) => mk('path', {d:pd, fill: j < k ? INK : j === k ? ACCENT : THUMB_OFF}, g));
+    b.appendChild(svg);
+    const lb = document.createElement('span'); lb.textContent = k + 1; b.appendChild(lb);
+    b.addEventListener('click', () => { runId++; playing = false; animIdx = null; shown = k + 1; renderWatch(); });
+    strip.appendChild(b);
+    return b;
+  });
+}
+
+function renderInfo(){
+  const ch = CHARS[state.idx];
+  $('#infoChar').textContent = ch.c;
+  $('#infoHun').textContent = `${ch.hun} ${ch.eum}`;
+  $('#infoMeta').textContent = `부수 ${ch.rad} · 총 ${n}획` + (ch.note ? ` · ${ch.note}` : '');
+  const w = $('#infoWords'); w.replaceChildren();
+  ch.words.forEach(([h, r]) => {
+    const el = document.createElement('div'); el.className = 'word';
+    const sp = document.createElement('span'); sp.textContent = h;
+    el.append(sp, r); w.appendChild(el);
+  });
+}
+
+function renderList(){
+  const list = $('#charList'); list.replaceChildren();
+  CHARS.forEach((ch, i) => {
+    const b = document.createElement('button');
+    b.className = 'char-btn' + (i === state.idx ? ' active' : '');
+    b.setAttribute('aria-pressed', i === state.idx);
+    b.setAttribute('aria-label', `${ch.c} ${ch.hun} ${ch.eum}`);
+    b.innerHTML = `<span class="st">${starStr(progress[ch.c])}</span><span class="hz">${ch.c}</span><span class="hn">${ch.hun} ${ch.eum}</span>`;
+    b.addEventListener('click', () => selectChar(i));
+    list.appendChild(b);
+  });
+  $('#doneCount').textContent = CHARS.filter(ch => progress[ch.c] > 0).length;
+}
+
+/* ---------- mode ---------- */
+function enterMode(mode, fromSelect){
+  state.mode = mode;
+  runId++; playing = false; animIdx = null; drawing = null;
+  document.querySelectorAll('.tabs button').forEach(b => {
+    const on = b.dataset.mode === mode; b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
+  });
+  $('#watchControls').hidden = mode !== 'watch';
+  $('#traceControls').hidden = mode !== 'trace';
+  $('#kbdHelp').style.visibility = mode === 'watch' ? 'visible' : 'hidden';
+  strip.hidden = mode !== 'watch';
+  boardWrap.classList.toggle('tracing', mode === 'trace');
+  boardWrap.classList.remove('celebrate');
+  userG.replaceChildren(); hintG.replaceChildren();
+  applyToggles();
+  if (mode === 'watch'){
+    shown = fromSelect ? 0 : n;
+    renderWatch();
+    if (fromSelect){ const t = runId; setTimeout(() => { if (t === runId) play(); }, 380); }
+  } else {
+    resetTrace();
+  }
+}
+function applyToggles(){
+  numG.style.display = state.mode === 'watch' && state.showNums ? '' : 'none';
+  outlineG.style.opacity = state.mode === 'trace' && !state.showOutline ? 0 : 1;
+}
+
+/* ---------- watch ---------- */
+function renderWatch(){
+  strokes.forEach((s, k) => k < shown ? showFull(s) : hideStroke(s));
+  updateNums(); updateStrip(); setWatchStatus();
+  $('#btnPlay').textContent = playing ? '❚❚ 멈춤' : (shown >= n ? '↻ 다시 재생' : '▶ 재생');
+}
+function updateNums(){
+  const cur = animIdx !== null ? animIdx : shown;
+  strokes.forEach((s, k) => { s.num.classList.toggle('done', k < shown); s.num.classList.toggle('current', k === cur); });
+}
+function updateStrip(){
+  const cur = animIdx !== null ? animIdx : shown - 1;
+  thumbs.forEach((b, k) => b.classList.toggle('active', k === cur));
+}
+function setWatchStatus(){
+  let msg;
+  if (animIdx !== null) msg = `<strong>${animIdx+1}번째 획</strong> 쓰는 중`;
+  else if (shown >= n) msg = `<strong>${n}획 완성</strong> — 이제 따라 써 볼까요?`;
+  else if (shown === 0) msg = `<strong>재생</strong>을 누르면 1번째 획부터 보여 줘요`;
+  else msg = `<strong>${shown} / ${n}획</strong> · 다음은 ${shown+1}번째 획`;
+  statusEl.innerHTML = msg + dotsHtml(animIdx !== null ? animIdx : -1, shown);
+}
+function dotsHtml(now, done){
+  let h = '<div class="dots">';
+  for (let k=0;k<n;k++) h += `<i class="${k === now ? 'now' : k < done ? 'on' : ''}"></i>`;
+  return h + '</div>';
+}
+async function drawStroke(k, token){
+  const s = strokes[k];
+  animIdx = k; updateNums(); updateStrip(); setWatchStatus();
+  const ok = await animate(s.brush, s.L, ACCENT, durOf(s), token);
+  if (!ok) return false;
+  animIdx = null; shown = k + 1;
+  showFull(s, ACCENT);
+  strokes.forEach((o, j) => { if (j !== k) (j < shown ? showFull(o) : hideStroke(o)); });
+  updateNums(); updateStrip(); setWatchStatus();
+  $('#btnPlay').textContent = playing ? '❚❚ 멈춤' : (shown >= n ? '↻ 다시 재생' : '▶ 재생');
+  return true;
+}
+async function play(){
+  if (playing){ pause(); return; }
+  if (shown >= n) shown = 0;
+  const token = ++runId; playing = true; renderWatch();
+  while (shown < n){
+    if (!(await drawStroke(shown, token))) return;
+    if (shown < n && !(await sleep(gapOf(), token))) return;
+  }
+  playing = false; renderWatch();
+}
+function pause(){ runId++; playing = false; animIdx = null; renderWatch(); }
+async function next(){
+  if (animIdx !== null){ const k = animIdx; runId++; playing = false; animIdx = null; shown = k + 1; renderWatch(); return; }
+  if (playing) pause();
+  if (shown >= n) return;
+  const token = ++runId;
+  await drawStroke(shown, token);
+}
+function prev(){
+  const k = animIdx !== null ? animIdx : Math.max(0, shown - 1);
+  runId++; playing = false; animIdx = null; shown = k; renderWatch();
+}
+function restart(){ runId++; playing = false; animIdx = null; shown = 0; renderWatch(); }
+
+/* ---------- trace ---------- */
+function resetTrace(){
+  runId++; tk = 0; mistakes = 0; missOnStroke = 0; traceDone = false; drawing = null;
+  strokes.forEach(hideStroke);
+  userG.replaceChildren(); hintG.replaceChildren();
+  boardWrap.classList.remove('celebrate');
+  setTraceStatus();
+}
+function setTraceStatus(){
+  let msg;
+  if (traceDone){
+    const st = starsFor(mistakes);
+    msg = `<div class="stars">${starStr(st)}</div><strong>완성했어요!</strong> 실수 ${mistakes}번` +
+          `<div style="margin-top:4px;color:var(--muted)">다시 쓰기로 한 번 더, 또는 다음 글자로 넘어가요.</div>`;
+  } else {
+    msg = `<strong>${tk+1}번째 획</strong>을 써 보세요 <span style="color:var(--muted)">(총 ${n}획)</span>` +
+          (mistakes ? `<div style="margin-top:4px;color:var(--muted)">실수 ${mistakes}번 · 같은 획을 3번 틀리면 힌트가 나와요</div>`
+                    : `<div style="margin-top:4px;color:var(--muted)">회색 윤곽 위를 획의 시작점부터 한 번에 그어요.</div>`);
+  }
+  statusEl.innerHTML = msg + dotsHtml(traceDone ? -1 : tk, tk);
+}
+const starsFor = m => m === 0 ? 3 : m <= 3 ? 2 : 1;
+
+function toChar(e){
+  const m = charG.getScreenCTM().inverse();
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+  return [p.x, p.y];
+}
+board.addEventListener('pointerdown', e => {
+  if (state.mode !== 'trace' || traceDone) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  board.setPointerCapture(e.pointerId);
+  const p = toChar(e);
+  drawing = {id:e.pointerId, pts:[p], path:mk('path', {class:'user', d:polyD([p, p])}, userG)};
+});
+board.addEventListener('pointermove', e => {
+  if (!drawing || e.pointerId !== drawing.id) return;
+  const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+  for (const ev of (evs.length ? evs : [e])){
+    const p = toChar(ev);
+    if (dist(p, drawing.pts[drawing.pts.length-1]) > 3) drawing.pts.push(p);
+  }
+  const pts = drawing.pts;
+  drawing.path.setAttribute('d', polyD(pts.length > 1 ? pts : [pts[0], pts[0]]));
+});
+board.addEventListener('pointerup', e => {
+  if (!drawing || e.pointerId !== drawing.id) return;
+  const d = drawing; drawing = null;
+  judge(d.pts, d.path);
+});
+board.addEventListener('pointercancel', e => {
+  if (!drawing || e.pointerId !== drawing.id) return;
+  drawing.path.remove(); drawing = null;
+});
+
+function score(user, med){
+  const L = polyLen(med), uL = polyLen(user);
+  const sd = dist(user[0], med[0]), ed = dist(user[user.length-1], med[med.length-1]);
+  const avgU = mean(resample(user, 16).map(p => distToPoly(p, med)));
+  const avgM = mean(resample(med, 16).map(p => distToPoly(p, user)));
+  let dirOK = true;
+  if (L > 120 && uL > 40){
+    const a = [med[med.length-1][0]-med[0][0], med[med.length-1][1]-med[0][1]];
+    const b = [user[user.length-1][0]-user[0][0], user[user.length-1][1]-user[0][1]];
+    const na = Math.hypot(...a), nb = Math.hypot(...b);
+    if (na > 1 && nb > 1) dirOK = (a[0]*b[0] + a[1]*b[1]) / (na*nb) > 0.3;
+  }
+  const lenOK = L < 140 ? uL < 420 : (uL > L*0.4 && uL < L*2.2 + 100);
+  const match = sd < 170 && ed < 170 && avgU < 95 && avgM < 110 && dirOK && lenOK;
+  return {match, score: avgU + avgM + (sd + ed) * 0.25, reversed: !dirOK};
+}
+
+function judge(pts, path){
+  if (pts.length === 1) pts = [pts[0], [pts[0][0] + 0.5, pts[0][1]]];
+  const exp = score(pts, strokes[tk].med);
+  let other = null;
+  for (let k = tk + 1; k < n; k++){
+    const r = score(pts, strokes[k].med);
+    if (r.match && (!other || r.score < other.score)) other = {...r, k};
+  }
+  if (exp.match && (!other || other.score >= exp.score * 0.6)) success(path);
+  else fail(path, other, exp);
+}
+
+function fadeUser(path, kind){
+  path.classList.add(kind);
+  setTimeout(() => path.classList.add('fade'), kind === 'bad' ? 380 : 0);
+  setTimeout(() => path.remove(), 950);
+}
+
+async function success(path){
+  fadeUser(path, 'ok');
+  const s = strokes[tk];
+  tk++; missOnStroke = 0;
+  hintG.replaceChildren();
+  if (tk === n) traceDone = true;
+  setTraceStatus();
+  const token = runId;
+  const ok = await animate(s.brush, s.L, INK, 240, token);
+  if (!ok) return;
+  showFull(s);
+  if (tk === n && traceDone) complete();
+}
+
+function fail(path, other, exp){
+  fadeUser(path, 'bad');
+  mistakes++; missOnStroke++;
+  if (other) toast(`획순이 달라요 · ${tk+1}번째 획 먼저!`, 'warn', 1700);
+  else if (exp.reversed) toast('방향이 반대예요', 'warn');
+  else toast('윤곽을 따라 다시 그어 보세요', 'warn');
+  setTraceStatus();
+  if (missOnStroke >= 3) hint();
+}
+
+async function hint(){
+  if (state.mode !== 'trace' || traceDone) return;
+  const s = strokes[tk];
+  hintG.replaceChildren();
+  const p = mk('path', {d:s.dAttr, class:'brush hint', 'clip-path':`url(#clip${s.k})`}, hintG);
+  const token = runId;
+  const ok = await animate(p, s.L, HINT, Math.max(600, durOf(s) * 1.1), token);
+  if (!ok || !p.isConnected) return;
+  setTimeout(() => p.classList.add('fade'), 500);
+  setTimeout(() => p.remove(), 1400);
+}
+
+function complete(){
+  const ch = CHARS[state.idx], st = starsFor(mistakes);
+  progress[ch.c] = Math.max(progress[ch.c] || 0, st);
+  saveProgress(); renderList();
+  boardWrap.classList.remove('celebrate'); void boardWrap.offsetWidth;
+  boardWrap.classList.add('celebrate');
+  toast(`완성! ${starStr(st)}`, 'ok', 2000);
+  setTraceStatus();
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.mode !== state.mode) enterMode(b.dataset.mode, false);
+}));
+$('#btnPlay').addEventListener('click', play);
+$('#btnNext').addEventListener('click', next);
+$('#btnPrev').addEventListener('click', prev);
+$('#btnRestart').addEventListener('click', restart);
+$('#btnGoTrace').addEventListener('click', () => enterMode('trace', false));
+$('#btnWatch').addEventListener('click', () => { enterMode('watch', false); shown = 0; renderWatch(); play(); });
+$('#btnRetry').addEventListener('click', resetTrace);
+$('#btnHint').addEventListener('click', () => { if (!traceDone){ hint(); } });
+$('#btnNextChar').addEventListener('click', () => selectChar(state.idx + 1));
+$('#speedSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.speed = b.dataset.speed;
+  document.querySelectorAll('#speedSeg button').forEach(x => x.classList.toggle('active', x === b));
+});
+$('#chkNums').addEventListener('change', e => { state.showNums = e.target.checked; applyToggles(); });
+$('#chkOutline').addEventListener('change', e => { state.showOutline = e.target.checked; applyToggles(); });
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (e.key === '[') { selectChar(state.idx - 1); return; }
+  if (e.key === ']') { selectChar(state.idx + 1); return; }
+  if (state.mode !== 'watch') return;
+  if (e.key === 'ArrowRight'){ e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
+  else if (e.key === ' ' && !(e.target.closest && e.target.closest('button'))){ e.preventDefault(); play(); }
+});
+
+selectChar(0);
+})();
+</script>
+</body>
+</html>

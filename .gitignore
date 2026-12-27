@@ -1,0 +1,11 @@
+# 이 PC에서만 쓰는 설정 (폴더 경로가 들어 있어요)
+.claude/
+
+# 파이썬이 만드는 임시 파일
+__pycache__/
+*.pyc
+
+# 운영체제가 만드는 파일
+.DS_Store
+Thumbs.db
+desktop.ini
