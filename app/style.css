@@ -240,6 +240,11 @@ details.card[open] summary::after{content:"－"}
 .qgo{color:#b0a698;flex:none}
 
 /* ---------- 정보 ---------- */
+.rec-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.persist-line{font-size:12px!important;color:var(--muted)}
+.backup-msg{font-size:13px!important;margin-top:10px!important;padding:8px 10px;border-radius:10px;background:var(--paper)}
+.backup-msg.ok{background:#e3f1ea;color:#1e5c41}
+.backup-msg.bad{background:var(--accent-soft);color:var(--accent)}
 .prose h2{margin:0 0 6px;font-size:20px}
 .prose h3{margin:0 0 8px;font-size:15px}
 .prose p{margin:6px 0;font-size:14px}

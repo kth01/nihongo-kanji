@@ -98,6 +98,8 @@ async function init(){
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
   }
   setupInstall();
+  // 홈 화면에 설치한 앱이면 열 때 바로 영구 저장을 요청해요 (브라우저가 묻지 않고 허락해 줘요)
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) askPersist();
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -781,7 +783,8 @@ function complete(){
   if (quizHook) { if (mistakes <= WRITE_OK) celebrate(); quizHook(mistakes); return; }
   const x = cur, stars = starsFor(mistakes);
   st.stars[x.k] = Math.max(st.stars[x.k] || 0, stars);
-  if (stars === 1) addWrong(x.k, 'trace');   // 별 1개면 오답 노트에 넣어 내일 다시 보게 해요
+  if (stars === 1) addWrong(x.k, 'trace');
+  askPersist();   // 기록이 생기는 때에 영구 저장을 요청해요   // 별 1개면 오답 노트에 넣어 내일 다시 보게 해요
   save();
   setBest(x);
   celebrate();
@@ -1128,6 +1131,7 @@ function finishSet(){
     s.last = today; s.best = Math.max(s.best || 0, s.n);
     quiz.newDay = true;
   }
+  askPersist();
 }
 function renderResult(){
   const qs = quiz.qs, right = qs.filter(q => q.ok).length, s = streakNow();
@@ -1143,6 +1147,113 @@ function renderResult(){
     '</div><div class="controls"><button class="btn" id="qHome">홈으로</button><button class="btn primary" id="qAgain">한 세트 더</button></div>';
 }
 
+/* ---------- 학습 기록 백업 · 복원 ---------- */
+// 기록 파일에 담는 것: 별, 최근 본 한자, 오답 노트, 연속 학습일, 문제에 나온 날 (화면 설정은 담지 않아요)
+const REC_KIND = 'nihongo-kanji-record';
+const RE_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const dayNum = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+const numDay = n => new Date(n * 864e5).toISOString().slice(0, 10);
+
+// 브라우저에 "이 사이트 기록은 지우지 말아 달라"고 한 번 요청해요 (설치한 앱이면 대부분 바로 허락돼요)
+let persistAsked = false;
+async function askPersist(){
+  if (persistAsked || !(navigator.storage && navigator.storage.persist)) return;
+  persistAsked = true;
+  try { if (!(await navigator.storage.persisted())) await navigator.storage.persist(); } catch {}
+  if (curView === 'about') renderPersist();
+}
+function renderPersist(){
+  const el = $('#aPersist');
+  const last = st.lastBackup ? ` 마지막 내보내기: ${st.lastBackup}` : '';
+  if (!(navigator.storage && navigator.storage.persisted)) { el.textContent = '기록은 이 브라우저에만 저장돼요. 가끔 내보내 두세요.' + last; return; }
+  navigator.storage.persisted().then(p => {
+    el.textContent = (p ? '✓ 브라우저에 기록을 지우지 말아 달라고 해 뒀어요.' : '브라우저가 저장 공간을 정리하면 기록이 지워질 수 있어요. 가끔 내보내 두세요.') + last;
+  }).catch(() => {});
+}
+function backupMsg(text, kind = ''){
+  const el = $('#aBackupMsg');
+  el.textContent = text; el.className = 'backup-msg ' + kind; el.hidden = !text;
+}
+
+async function exportRecord(){
+  askPersist();
+  const today = dayStr();
+  const data = {kind: REC_KIND, version: 1, exported: new Date().toISOString(),
+    data: {stars: st.stars, recent: st.recent, wrong: st.wrong, streak: st.streak, qlog: st.qlog}};
+  const name = `한자사전-기록-${today}.json`;
+  const blob = new Blob([JSON.stringify(data, null, 1)], {type: 'application/json'});
+  // 아이폰은 공유 창("파일에 저장")이 더 잘 돼요. 나머지는 파일로 내려받아요
+  const file = typeof File === 'function' ? new File([blob], name, {type: 'application/json'}) : null;
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && file && navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file], title: name}); }
+    catch (e) { if (e && e.name === 'AbortError') return; backupMsg('내보내지 못했어요. 다시 해 주세요.', 'bad'); return; }
+  } else {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  st.lastBackup = today; save();
+  backupMsg(`${name} 파일로 내보냈어요.`, 'ok');
+  renderPersist();
+}
+
+// 파일 내용을 확인하고 쓸 수 있는 값만 골라요 (모르는 한자 · 이상한 값은 버려요)
+function cleanRecord(raw){
+  const d = raw && raw.kind === REC_KIND && raw.data && typeof raw.data === 'object' ? raw.data : null;
+  if (!d) return null;
+  const out = {stars: {}, recent: [], wrong: {}, streak: {n: 0, last: '', best: 0}, qlog: {}};
+  for (const [k, v] of Object.entries(d.stars || {})) if (byK.has(k) && [1, 2, 3].includes(v)) out.stars[k] = v;
+  if (Array.isArray(d.recent)) out.recent = d.recent.filter(k => byK.has(k)).slice(0, 16);
+  for (const [k, w] of Object.entries(d.wrong || {}))
+    if (byK.has(k) && w && RE_DAY.test(w.due)) out.wrong[k] = {due: w.due, ok: w.ok === 1 ? 1 : 0, src: w.src === 'trace' ? 'trace' : 'quiz'};
+  const s = d.streak || {};
+  if (RE_DAY.test(s.last) && Number.isInteger(s.n) && s.n > 0) out.streak = {n: s.n, last: s.last, best: Math.max(s.n, Number.isInteger(s.best) ? s.best : 0)};
+  for (const [k, v] of Object.entries(d.qlog || {})) if (byK.has(k) && RE_DAY.test(v)) out.qlog[k] = v;
+  return out;
+}
+// 연속 학습일 합치기: 두 기록의 "이어서 공부한 날들"이 겹치거나 맞닿으면 하나로 이어요.
+// (예: 기록이 지워진 뒤 오늘 1일째를 했는데, 어제까지 10일이던 백업을 불러오면 11일)
+function mergeStreak(a, b){
+  const run = s => s && RE_DAY.test(s.last) && s.n > 0 ? [dayNum(s.last) - s.n + 1, dayNum(s.last)] : null;
+  const ra = run(a), rb = run(b);
+  let n = 0, last = '';
+  if (ra && rb && ra[0] <= rb[1] + 1 && rb[0] <= ra[1] + 1) {
+    const s0 = Math.min(ra[0], rb[0]), e = Math.max(ra[1], rb[1]);
+    n = e - s0 + 1; last = numDay(e);
+  } else if (ra || rb) {
+    const p = !rb || (ra && ra[1] >= rb[1]) ? a : b;
+    n = p.n; last = p.last;
+  }
+  return {n, last, best: Math.max((a && a.best) || 0, (b && b.best) || 0, n)};
+}
+// 합치기 규칙: 별은 더 높은 쪽, 오답은 둘 다 남기고(다시 볼 날은 이른 쪽), 문제에 나온 날은 늦은 쪽, 최근 본 한자는 지금 기록 먼저
+function mergeRecord(inc){
+  for (const [k, v] of Object.entries(inc.stars)) st.stars[k] = Math.max(st.stars[k] || 0, v);
+  for (const [k, w] of Object.entries(inc.wrong)) {
+    const c = st.wrong[k];
+    st.wrong[k] = !c ? w : {due: w.due < c.due ? w.due : c.due, ok: Math.min(w.ok, c.ok || 0), src: c.src || w.src};
+  }
+  st.streak = mergeStreak(st.streak, inc.streak);
+  for (const [k, v] of Object.entries(inc.qlog)) if (!st.qlog[k] || v > st.qlog[k]) st.qlog[k] = v;
+  st.recent = [...new Set([...st.recent, ...inc.recent])].slice(0, 16);
+  save();
+}
+async function importRecord(file){
+  if (!file) return;
+  let inc = null;
+  try { inc = cleanRecord(JSON.parse(await file.text())); } catch {}
+  if (!inc) { backupMsg('이 앱에서 내보낸 기록 파일이 아니에요.', 'bad'); return; }
+  const ns = Object.keys(inc.stars).length, nw = Object.keys(inc.wrong).length;
+  const sum = `별 ${ns}자 · 오답 ${nw}자 · 연속 ${inc.streak.n}일` + (inc.streak.last ? ` (${inc.streak.last}까지)` : '');
+  if (!confirm(`파일 기록: ${sum}\n\n지금 기록과 합칠까요?\n(별은 더 높은 쪽, 오답 노트는 둘 다 남겨요. 지금 기록은 지워지지 않아요)`)) return;
+  const before = Object.keys(st.stars).length;
+  mergeRecord(inc);
+  askPersist();
+  backupMsg(`합쳤어요. 따라 쓰기 완성 ${before}자 → ${Object.keys(st.stars).length}자, 연속 학습 ${streakNow()}일`, 'ok');
+  renderAbout(); refreshTileStars(); refreshChips();
+}
+
 /* ---------- 정보 ---------- */
 function bindAbout(){
   $('#aboutBack').addEventListener('click', () => { if (navInApp) history.back(); else location.hash = '#/'; });
@@ -1151,6 +1262,9 @@ function bindAbout(){
     st.stars = {}; st.recent = []; st.wrong = {}; st.streak = {n:0, last:'', best:0}; st.qlog = {};
     quiz = null; save(); renderAbout(); refreshTileStars();
   });
+  $('#aExport').addEventListener('click', exportRecord);
+  $('#aImport').addEventListener('click', () => { $('#aFile').value = ''; $('#aFile').click(); });
+  $('#aFile').addEventListener('change', e => importRecord(e.target.files[0]));
   document.querySelector('a[href="#/about"]').addEventListener('click', () => { navInApp = true; });
 }
 function renderAbout(){
@@ -1160,6 +1274,7 @@ function renderAbout(){
   const three = Object.values(st.stars).filter(v => v === 3).length;
   $('#aProgress').textContent = `따라 쓰기 완성 ${done}자 (★★★ ${three}자) / ${K.length}자 · ` +
     `오답 노트 ${Object.keys(st.wrong).length}자 · 연속 학습 ${streakNow()}일 (최고 ${st.streak.best || 0}일)`;
+  renderPersist();
 }
 
 /* ---------- 설치 안내 ---------- */

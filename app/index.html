@@ -178,7 +178,14 @@
       <p>일본 상용한자 2,136자를 한국 훈음과 함께 찾아보고, 일본 획순을 보고 따라 쓰는 앱이에요.</p>
       <p id="aStatus" class="status-line"></p>
       <p id="aProgress"></p>
-      <button class="btn small" id="aReset">학습 기록 지우기</button>
+      <p id="aPersist" class="persist-line"></p>
+      <div class="rec-btns">
+        <button class="btn small" id="aExport">기록 내보내기</button>
+        <button class="btn small" id="aImport">기록 불러오기</button>
+        <button class="btn small" id="aReset">학습 기록 지우기</button>
+      </div>
+      <input type="file" id="aFile" accept="application/json,.json" hidden>
+      <p id="aBackupMsg" class="backup-msg" hidden></p>
     </div>
     <div class="card prose">
       <h3>사용법</h3>
@@ -190,6 +197,7 @@
         <li><b>오늘의 문제</b>: 하루 7문제(읽기·뜻·한자 고르기 5 + 윤곽 없이 쓰는 백지 쓰기 2). 오답 노트에서 다시 볼 날이 된 한자 → 최근 본 한자 → 따라 쓰기를 끝낸 한자 → 초1부터 차례로 골라요</li>
         <li><b>오답 노트</b>: 문제에서 틀리거나 따라 쓰기에서 별 1개를 받은 한자가 모여요. 다음 날 다시 나오고, 두 번 연속 맞히면 빠져요. 홈의 "오답" 버튼으로 모아 볼 수 있어요</li>
         <li><b>연속 학습일</b>: 하루에 한 세트를 끝내면 1일씩 늘어요. 하루를 건너뛰면 1일부터 다시 세요</li>
+        <li><b>기록 내보내기·불러오기</b>: 학습 기록은 이 브라우저에만 저장돼요. 가끔 파일로 내보내 두면, 기록이 지워졌거나 다른 기기·브라우저로 옮길 때 불러올 수 있어요. 불러오면 지금 기록과 합쳐요(별은 더 높은 쪽, 오답 노트는 둘 다)</li>
         <li>읽기 칸을 누르면 일본어 발음을 들려줘요 (휴대폰에 일본어 음성이 있을 때)</li>
         <li><b>학년</b>: 일본 학교에서 배우는 때예요. 초1~초6은 초등학교 학년별 한자 1,026자, 중·고는 중학교·고등학교에서 배우는 나머지 1,110자예요</li>
       </ul>
