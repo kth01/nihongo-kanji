@@ -191,7 +191,17 @@ def pri_score(tags):
 
 def ent_text(el, tag): return [x.text for x in el.findall(tag)]
 
+# JMdict 의 표시(ke_inf·re_inf·misc·pos)는 XML 엔티티(&oK; 등)라서, 파싱하면 설명문으로 풀려요.
+# 설명문은 판마다 문구가 바뀔 수 있어서(예전 "out-dated kanji form" → 지금 "word containing out-dated kanji or kanji usage"),
+# 파일 머리의 <!ENTITY 코드 "설명"> 선언을 읽어 설명문을 코드로 되돌려서 비교해요.
+with gzip.open(os.path.join(SRC, "JMdict_e.gz")) as f:
+    head = f.read(1 << 20).decode("utf-8", "replace")
+CODE = {d: c for c, d in re.findall(r'<!ENTITY (\S+) "(.*?)">', head)}
+assert {"oK", "sK", "rK", "iK", "ik", "uk", "arch", "hist"} <= set(CODE.values()), "JMdict 엔티티 선언을 못 읽었어요"
+def codes(el, tag): return {CODE.get(x.text, x.text) for x in el.findall(tag)}
+
 cands = collections.defaultdict(list)   # (kanji, reading) -> [(score, word dict)]
+rejected = collections.defaultdict(list)  # 옛 표기·드문 표기라서 뺀 단어 (빈 읽기 사유용)
 n_entries = 0
 with gzip.open(os.path.join(SRC, "JMdict_e.gz")) as f:
     for _, el in ET.iterparse(f):
@@ -199,26 +209,21 @@ with gzip.open(os.path.join(SRC, "JMdict_e.gz")) as f:
         n_entries += 1
         kebs = []
         for k in el.findall("k_ele"):
-            inf = set(ent_text(k, "ke_inf"))
-            kebs.append((k.findtext("keb"), set(ent_text(k, "ke_pri")), inf))
+            kebs.append((k.findtext("keb"), set(ent_text(k, "ke_pri")), codes(k, "ke_inf")))
         rebs = []
         for r in el.findall("r_ele"):
-            rebs.append((r.findtext("reb"), set(ent_text(r, "re_pri")), set(ent_text(r, "re_inf")),
+            rebs.append((r.findtext("reb"), set(ent_text(r, "re_pri")), codes(r, "re_inf"),
                          set(ent_text(r, "re_restr")), r.find("re_nokanji") is not None))
+        any_kpri = any(pri_score(kp) > 0 for _, kp, _ in kebs)
         senses = el.findall("sense")
         if not kebs or not senses: el.clear(); continue
         s0 = senses[0]
-        misc0 = set(ent_text(s0, "misc"))
-        gloss = "; ".join(ent_text(s0, "gloss")[:3])
-        uk = "word usually written using kana alone" in misc0
-        is_exp = "expressions (phrases, clauses, etc.)" in ent_text(s0, "pos")
-        bad_misc = any(m in misc0 for m in ("archaic", "obsolete term", "rare term", "vulgar expression or word",
-                                            "rude or X-rated term (not displayed in educational software)",
-                                            "derogatory", "sensitive"))
+        misc0 = codes(s0, "misc")
+        uk = "uk" in misc0
+        is_exp = "exp" in codes(s0, "pos")
+        bad_misc = bool(misc0 & BAD_MISC)
         for keb, kpri, kinf in kebs:
-            if kinf & {"rarely used kanji form", "search-only kanji form", "irregular kanji usage",
-                       "out-dated kanji form", "irregular okurigana usage", "ateji (phonetic) reading"} or kinf & BAD_K:
-                continue
+            bad_k = kinf & BAD_K                           # 옛 표기·드문 표기·검색용 표기·취음자 (上気 うわき, 岩乗 등)
             if not any(c in JOYO for c in keb): continue
             if len(keb) > 5: continue
             # 구절(様子を見る)·겹침말(見る見る) 은 빼요
@@ -226,14 +231,16 @@ with gzip.open(os.path.join(SRC, "JMdict_e.gz")) as f:
             if len(keb) % 2 == 0 and keb[:len(keb) // 2] == keb[len(keb) // 2:]: continue
             for reb, rpri, rinf, restr, nok in rebs:
                 if nok or (restr and keb not in restr): continue
-                if rinf & {"out-dated or obsolete kana usage", "rarely used kana form", "search-only kana form",
-                           "irregular kana usage", "gikun (meaning as reading) or jukujikun (special kanji reading)"} or rinf & BAD_R:
-                    continue
+                bad = bad_k | (rinf & BAD_R)               # 빼되, 빈 읽기 사유를 적으려고 기록은 해요
                 spec = furi.get((keb, reb))
                 if not spec: continue
                 segs = segments(keb, spec)
                 score = pri_score(kpri | rpri)
-                if score == 0: continue                    # 흔한 단어만
+                if not (kpri | rpri): continue             # 빈도 표시가 하나도 없는 단어는 안 써요
+                                                           # (2등급 표시만 있는 단어는 점수 0 으로, 예외 후보로만 남아요)
+                # 그 읽기 자체에 흔한 단어 표시가 있어야 해요 (海辺 かいへん·客観 かっかん 처럼 표시 없는 읽기는 빼요).
+                # 표기도 같은 기준 (그 항목의 다른 표기에만 표시가 있으면 이 표기는 덜 쓰는 표기예요)
+                strict = pri_score(rpri) > 0 and (pri_score(kpri) > 0 or not any_kpri)
                 if uk: score -= 60
                 if bad_misc: continue
                 score -= 3 * max(0, len(keb) - 2)          # 짧은 단어 우선
@@ -251,6 +258,10 @@ with gzip.open(os.path.join(SRC, "JMdict_e.gz")) as f:
                     else:
                         all_on = False if text else all_on
                     pos += len(text)
+                if bad:
+                    for text, cl in info:
+                        if text in JOYO and cl: rejected[(text, cl[0])].append(f"{keb} {reb}: {'·'.join(sorted(bad))}")
+                    continue
                 ko = ko_over.get((keb, reb))
                 if ko == "-": continue                       # 뜻 칸이 "-" 면 예시에서 빼요 (드문 읽기 등)
                 kt = "번역" if ko else None
@@ -265,7 +276,7 @@ with gzip.open(os.path.join(SRC, "JMdict_e.gz")) as f:
                 if ko: word["ko"] = ko; word["kt"] = kt
                 for text, cl in info:
                     if text in JOYO and cl:
-                        cands[(text, cl[0])].append((score, reb, word))
+                        cands[(text, cl[0])].append((score, reb, word, strict, bool(rpri)))
         el.clear()
 
 # ---------- 고르기 ----------
@@ -279,25 +290,54 @@ for k in joyo:
         for plain, same in merged.items():
             r = next((x for x in same if "." in x or not x.startswith("-")), same[0])
             pool = [c for x in same for c in cands.get((k, x), [])]
+            all_pool = pool
+            # 흔한 표시가 있는 표기·읽기만 써요. 그런 단어가 하나도 없을 때만, 읽기가 비지 않게
+            # 표시 없는 단어 1개를 예외로 남기고 사유를 적어요 ("x").
+            strict_pool = [c for c in pool if c[3]]
+            # 예외로도 읽기에 빈도 표시가 하나도 없는 단어는 안 써요 (玄人 くろと: 표기는 흔하지만 보통 くろうと 로 읽어요).
+            # 빈도 표시는 1등급(news1·ichi1·spec1·spec2·gai1)이 아니어도 돼요 (私 わたくし 는 ichi2)
+            loose_pool = [c for c in pool if c[4]]
+            limit = PER_READING
+            if not strict_pool and extra.get((k, plain)):
+                pool = []                                  # 직접 고른 단어가 있으면 그걸 써요
+            elif not strict_pool:
+                limit = 1
+                pool = [(sc, rb, dict(w, x="이 읽기에 흔한 단어(1등급 표시) 표기·읽기가 없어서, 읽기에 빈도 표시가 있는 단어를 예외로 남김"), st, ro)
+                        for sc, rb, w, st, ro in loose_pool]
+            else:
+                pool = strict_pool
             # 그 읽기의 기본꼴(見る·花)이 있으면 맨 앞에
             base = k + r.replace("-", "").partition(".")[2] if t == "kun" else None
             # 같은 단어는 한 글자 안에서 한 번만 (다만 기본꼴은 읽기마다: 入る いる / 入る はいる),
             # 같은 발음은 한 읽기 안에서 한 번만
             ws, rebs = [], set()
-            for score, reb, w in sorted(pool, key=lambda x: (x[2]["f"] != base, -x[0], len(x[2]["f"]))):
+            for score, reb, w, *_ in sorted(pool, key=lambda x: (x[2]["f"] != base, -x[0], len(x[2]["f"]))):
                 if reb in rebs or any(x["f"] == w["f"] for x in ws): continue
                 if w["f"] in used and w["f"] != base: continue
                 used.add(w["f"]); rebs.add(reb); ws.append(w)
-                if len(ws) >= PER_READING: break
+                if len(ws) >= limit: break
             for w in extra.get((k, plain), []):
                 if len(ws) >= PER_READING: break
                 if w["f"] in used or w["y"] in rebs: continue
                 used.add(w["f"]); rebs.add(w["y"]); ws.append(w)
-            groups.append({"r": r, "t": t, "w": ws})
+            g = {"r": r, "t": t, "w": ws}
+            rej = sorted({x for y in same for x in rejected.get((k, y), [])})
+            if not ws and not all_pool and rej:
+                g["gap"] = "후보가 모두 옛 표기·드문 표기라서 비움 (" + ", ".join(rej[:4]) + (" 등" if len(rej) > 4 else "") + ")"
+                stats["readings_gap"] += 1
+            if not ws and all_pool:
+                # 후보는 있었지만 기준에 맞는 게 없어서 비운 읽기: 사유를 남겨요
+                ex_w = sorted({f'{c[2]["f"]} {c[1]}' for c in all_pool})
+                why = ("후보가 모두 이 한자의 다른 읽기에 이미 쓰여서 비움" if strict_pool or loose_pool
+                       else f"후보 {len(ex_w)}개 모두 이 읽기에 빈도 표시가 없어서 비움")
+                g["gap"] = why + " (" + ", ".join(ex_w[:4]) + (" 등" if len(ex_w) > 4 else "") + ")"
+                stats["readings_gap"] += 1
+            groups.append(g)
             stats["readings"] += 1
             if ws: stats["readings_with_words"] += 1
             for w in ws:
                 stats["words"] += 1
+                if w.get("x"): stats["words_exception"] += 1
                 if w.get("ko"): stats["words_ko_" + w["kt"]] += 1
     result[k] = groups
     if not any(g["w"] for g in groups): stats["kanji_without_words"] += 1

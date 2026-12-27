@@ -1,0 +1,113 @@
+﻿단어,읽기,대표 의미,보조 의미,JMdict 품사,JMdict 뜻 (표시),검토 사유,상태,뜻 출처,메모
+力士,りきし,스모 선수,,n,[sumo] sumo wrestler; rikishi | strong man | [Buddh·abbr] Deva king,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,JMdict 다른 뜻은 장사·인왕으로 드묾. 스모 선수가 맞음
+女房役,にょうぼうやく,보좌역,오른팔,n,[dated] assistant; right-hand man; subordinate | [baseb·col] catcher,첫 뜻이 dated,ai_translated,word_ko_overrides.csv,1~6학년 번역
+大名,だいみょう,다이묘(에도 시대 영주),,n,[hist] daimyo (Japanese feudal lord),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,재선정 한자어 검토 (한일 뜻·쓰임 다름)
+文部省,もんぶしょう,문부성,,n,"[hist] Ministry of Education, Science and Culture (1871-2001)",첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+赤軍,せきぐん,붉은 군대(소련 적군),일본 적군파,n,"[hist] Red Army (Soviet Union, 1918-1946); Workers' and Peasants' Red Army | [abbr] Japanese Red Army; JRA",첫 뜻이 hist,ai_translated,word_ko_overrides.csv,역사·옛말 검토 (한국어 적군은 敵軍으로 읽힘)
+破竹,はちく,파죽지세,,adj-no·n,[abbr] irresistible; unstoppable; indomitable | breaking bamboo,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+四天王,してんのう,사천왕,,n,"[Buddh] the Four Heavenly Kings (Dhrtarastra, Virudhaka, Virupaksa, and Vaisravana) | the big four (i.e. four leaders in a given field)",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+行脚,あんぎゃ,순례,행각,n·vi·vs,[Buddh] pilgrimage | walking tour; travelling (on foot),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+地獄,じごく,지옥,,n,[Buddh] hell realm; Naraka | [Christn] Hell | hell; misery; nightmare | place where a volcano or hot springs constantly spew smoke or steam,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+回し,まわし,마와시(스모 샅바),,n·n-suf,[sumo] mawashi; belt; loincloth | mantle; cape | gang rape,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,스모 샅바 뜻이 가장 흔함
+副作用,ふくさよう,부작용,,n,"[med] side effect; adverse reaction | unintended adverse consequence (of a policy, measure, etc.)",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+公家,くげ,조정 귀족,,n,[hist] court noble; nobility; kuge | [hist] Imperial Court,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,자동 뜻 검토 (한국 한자어와 뜻·쓰임이 다름)
+お家,おうち,댁,집,n,[hon·uk] your home; your family; their home | [chn·uk] (my) home,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+古墳,こふん,고분,,n,[hist] ancient burial mound; barrow; tumulus,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+室町,むろまち,무로마치 시대,,n,[hist] Muromachi period (1336-1573),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,1~6학년 번역
+母,はは,어머니,,n,[hum] mother | mother (of an animal); dam | source; origin,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+江戸,えど,에도(도쿄의 옛 이름),,n,[hist] Edo (shogunate capital; former name of Tokyo); Yedo,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,1~6학년 번역
+父,ちち,아버지,,n,[hum] father | father (e.g. of a discipline); pioneer (e.g. of field of research); founder | [Christn] God; Father,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+黒船,くろふね,흑선(에도 말기 서양 배),,n,"[hist] black ships; Western tarred ships that came to Japan between the 16th and 19th centuries, esp. those of the Perry Expedition in 1853 | foreign disruptor (of the Japanese market); product, person, etc. arriving from the West and disturbing the Japanese market",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,역사 용어가 기본 뜻. 시장 교란자는 비유
+寺子屋,てらこや,데라코야(에도 시대 서당),,n,[hist] temple elementary school (Edo period),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,1~6학년 번역
+権化,ごんげ,화신,,n,"[Buddh] incarnation (of Buddha or bodhisattva); avatar | embodiment (as in ""embodiment of evil""); incarnation; personification",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+和尚,おしょう,스님,,n,"[Buddh·hon] priestly teacher; preceptor | [Buddh] monk (esp. the head monk of a temple); priest; head priest | [Buddh] second highest priestly rank in Buddhism | master (of one's art, trade, etc.)",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+中世,ちゅうせい,중세,,n,[hist] Middle Ages (in Japan esp. the Kamakura and Muromachi periods); medieval times; mediaeval times,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+浮世絵,うきよえ,우키요에,,n,[art·hist] ukiyo-e; ukiyoe; Edo-period woodblock print,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,다시 고르기 번역
+五十三次,ごじゅうさんつぎ,도카이도 53역참,,n,[abbr·hist] fifty-three stations on the Tōkaidō (Edo-Kyoto highway in Edo-period Japan),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,1~6학년 번역
+感染,かんせん,감염,,n·vi·vs,[med] infection; contagion; becoming infected | being infected (e.g. with harmful ideas); being influenced (by),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+神様,かみさま,신,하느님,n,[hon] God; god; deity | ace; king; superior person,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+癒着,ゆちゃく,유착,,n·vi·vs,[med] adhesion; conglutination; accretion | collusion; collusive relationship; cozy relationship,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+横綱,よこづな,요코즈나(스모 최고 지위),최고봉,n,[sumo] yokozuna (highest rank in sumo); grand champion | best in its field; crème de la crème; cream of the crop,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,스모 지위 다음에 비유 뜻 최고봉을 더함
+様,さま,…님,,suf,[hon] Mr; Mrs; Miss | [pol] makes a word more polite (usu. in fixed expressions) | state; situation; appearance,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+侠客,きょうかく,협객,,n,[hist] self-styled humanitarian; person acting under the pretence of chivalry while participating in gangs and engaging in gambling,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,재선정 번역 (품사·JMdict 뜻 대조)
+昭和,しょうわ,쇼와 (연호),,n,[hist] Shōwa era (1926.12.25-1989.1.7) | [col] reminiscent of the Shōwa era; Shōwa-nostalgic; old-fashioned,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+駅伝,えきでん,역전 경주,,n,[abbr] long-distance relay race | stagecoach; post horse,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+降板,こうばん,강판,,n·vi·vs,[baseb] leaving the mound; being knocked out | resignation; stepping down; withdrawing,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+氏,し,…씨,,suf,[hon] Mr; Mrs; Ms | clan | [hon] he; him | [hon] counter for people,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+明治,めいじ,메이지 (연호),,n,[hist] Meiji era (1868.9.8-1912.7.30),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,자동 뜻 검토 (한국 한자어와 뜻·쓰임이 다름)
+成仏,じょうぶつ,성불,,n·vi·vs,[Buddh] attaining enlightenment; becoming a Buddha; entering Nirvana | going to heaven; resting in peace; dying (peacefully),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+共,ども,…들,저희,suf,[hum·uk] first-person plural (or singular) | [derog·uk] second or third person plural (implies speaker is of higher status than those referred to),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+参る,まいる,가다,오다(겸양)·참배하다,v5r·vi,"[hum] to go; to come | to lose; to be defeated; to give up | to be stumped (by); to be at a loss; to be nonplussed (by) | to visit (a shrine, grave, etc.); to go to worship (at a temple)",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+極楽,ごくらく,극락,,n,[Buddh·abbr] Sukhavati (Amitabha's Pure Land) | paradise; heaven on earth,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+大蔵省,おおくらしょう,대장성(옛 재무부),,n,[hist] Ministry of Finance (1869-2001) | [hist] Ministry of the Treasury (under the ritsuryō system),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,1~6학년 번역
+通産省,つうさんしょう,통산성(옛 통상산업성),,n,[abbr·hist] Ministry of International Trade and Industry (1949-2001); MITI,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,1~6학년 번역
+冷や,ひや,찬물,찬 술,n,[abbr] cold water | [abbr] cold sake | cold; cool; chilled,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+清朝,しんちょう,청조,,n,[hist] Qing dynasty (of China; 1644-1912); Ch'ing dynasty; Manchu dynasty | [abbr] seichōtai; typeface which resembles brush-stroke forms of characters,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+目覚まし,めざまし,자명종,,n,[abbr] alarm clock | waking up; keeping oneself awake | early-morning treat (traditionally given to children in some parts of Japan); wake-up sweet,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+博物,はくぶつ,박물,,n,[abbr] natural history | wide learning; broad area of learning,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+お祝い,おいわい,축하,,n,[hon] congratulation; congratulations; celebration | congratulatory gift; present,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+内大臣,ないだいじん,내대신,,n,[hist] Lord Keeper of the Privy Seal (1885-1945) | [hist] Minister of the Interior (669-1868),첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+総理,そうり,총리,,n,[abbr] prime minister (as the head of a cabinet government); premier | leading; overseeing; leader,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+土俵際,どひょうぎわ,씨름판 가장자리,막판,n,[sumo] edge of the ring | verge; brink; critical moment,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,스모 뜻과 비유 뜻(막판)을 함께 둠
+拒絶反応,きょぜつはんのう,거부 반응,,n,[med] (transplant) rejection | strong reaction (against),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,이번 검토에서 뜻을 고침 (거부 반응)
+副反応,ふくはんのう,부작용(백신),,n,[med] side effect (of a vaccine) | [chem] side reaction,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+寝技,ねわざ,굳히기 기술,뒷공작,n,[MA·sumo] pinning technique (in wrestling or judo) | underhanded dealings,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,기술 뜻 다음에 비유 뜻 뒷공작을 더함
+財閥,ざいばつ,재벌,,n,[hist] zaibatsu; financial conglomerate; industrial group | [col] rich person,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+士,さむらい,무사,사무라이,n,[hist] warrior (esp. of military retainers of daimyos in the Edo period); samurai | [col] person with a strong backbone; person that does incredible things; person of considerable talent,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+修羅,しゅら,수라,싸움,n,"[Buddh·abbr] Asura; demigod; anti-god | fighting; carnage; conflict | sledge (for conveying large rocks, logs, etc.) | log slide; chute; flume",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,불교 뜻 다음에 일반 뜻 싸움을 더함
+居士,こじ,거사,,n,[Buddh] grhapati (layman; sometimes used as a posthumous suffix) | private-sector scholar,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+居る,おる,있다(사람,동물),v5r·vi,[hum·uk] to be (animate); to be; to exist | to be ...-ing | to have ...-ed; to be ...-ed | to (have the audacity to) do,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+般若,はんにゃ,반야,,n,"[Buddh] prajna (wisdom required to attain enlightenment) | [noh] hannya; mask of a grinning, horned demoness (represents a woman's rage and jealousy) | [abbr] dreadful face (esp. of a woman driven mad by jealousy); terrifying facial expression",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+亡者,もうじゃ,망자,,n,"[Buddh] the dead; ghost | person who is obsessed (with money, power, etc.); person with a blind lust (for)",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+宣告,せんこく,선고,,n·vs·vt,"[law] sentencing; pronouncement of a verdict; passing of sentence | declaration (of a diagnosis, bankruptcy, decision, etc.); announcement; pronouncement",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+承る,うけたまわる,삼가 듣다,받들다,v5r·vt,[hum] to hear; to be told; to know | to receive (order); to undertake; to comply,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+幕末,ばくまつ,막부 말기,,n,[hist] Bakumatsu period; closing days of the Tokugawa shogunate; end of the Edo period,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,1~6학년 번역
+幕府,ばくふ,막부,,n,[hist] shogunate; bakufu | [hist] shogun's headquarters | [hist] Imperial Guards office; residence of the Imperial Guards commander,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+頂く,いただく,받다,먹다(겸양),v5k·vt,[hum·uk] to receive; to get; to accept | [hum·pol·uk] to eat; to drink | [uk] to be crowned with; to wear (on one's head); to have (on top) | [uk] to have (as one's leader); to live under (a ruler); to install (a president),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+頂ける,いただける,받을 수 있다,,v1·vi,[hum·uk] to be able to receive; to be able to take; to be able to accept | [hum·uk] to be able to eat; to be able to drink | [uk] to be acceptable; to be satisfactory,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+土俵,どひょう,씨름판,도효,n,[sumo] (wrestling) ring | forum (e.g. for discussion) | sandbag; gabion,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,씨름판이 기본 뜻
+経企庁,けいきちょう,경제기획청,,n,[abbr·hist] Economic Planning Agency (1955-2001),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+結核,けっかく,결핵,,n,[med] tuberculosis; TB | [geol] concretion,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+捕り物,とりもの,체포,,n,"[dated] capture (of a suspect, criminal, etc.); arrest",첫 뜻이 dated,ai_translated,word_ko_overrides.csv,다시 고르기 번역
+遣唐使,けんとうし,견당사,,n,[hist] envoy to Tang China,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+踏み絵,ふみえ,후미에(신앙 확인용 성화 밟기),충성 시험,n,"[hist] fumi-e; fumie; tablet bearing Christian images, on which Edo-period authorities forced suspected Christians to trample | allegiance test; loyalty test",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,역사 뜻과 비유 뜻(충성 시험)을 함께 둠
+特撮,とくさつ,특수 촬영,,n,[abbr] special effects; SFX | tokusatsu; genre of live-action film or television that makes heavy use of practical special effects,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+掛け,かけ,외상,,n,[abbr] credit | money owed on an account; bill | hanger; holder; rest | [uk] in the process of (doing); midway through; half-(done),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+刺し,さし,찌르기,쌀 검사용 꼬챙이,n,[abbr] grain thief; sharpened tube for testing rice in bags | [abbr] sashimi (sliced raw fish) | stabbing; piercing; pricking,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,이번 검토에서 뜻을 고침 (찌르기를 앞에)
+肩透かし,かたすかし,어깨 빗장 던지기(스모),헛수고,n,"[sumo] under-shoulder swing-down; technique of grasping the arm of the opponent, the moment he comes forward, while stepping out of line and pushing down on the shoulder blade with the other hand, thus pulling him down | dodging; parrying (questions) | disappointment; letdown",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,스모 기술 뜻과 비유 뜻(헛수고)을 함께 둠
+盗人,ぬすびと,도둑,,n,[dated] thief; robber,첫 뜻이 dated,ai_translated,word_ko_overrides.csv,다시 고르기 번역
+隣組,となりぐみ,도나리구미(이웃 조직),,n,"[hist] tonarigumi; small-scale neighborhood associations established during WWII for fire fighting, policing, etc.",첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+隠滅,いんめつ,인멸,,n·vi·vs·vt,[law] destruction (esp. of evidence); spoliation; suppression | hiding; concealment,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+召喚,しょうかん,소환,,n·vs·vt,"[law] summons; subpoena; citation | summoning (a spirit, demon, etc.); evocation; invocation",(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+麻痺,まひ,마비,,n·vi·vs,[med] paralysis; palsy; stupor | numbness; loss of sensation | [uk] standstill; state of paralysis; inability to take action,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,의학 뜻 마비가 한국어에서도 비유(교통 마비)까지 덮음
+殿様,とのさま,영주님,나리,n,[hon] nobleman; dignitary; lord | [hist·hon] feudal lord (of the Edo period); daimyo | man brought up away from the world; arrogant man with little knowledge of the ways of the world,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+錦絵,にしきえ,니시키에(다색 판화),,n,[hist] nishiki-e; multi-colour woodblock print,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+浪人,ろうにん,낭인(주인 없는 무사),재수생·실업자,n·vi·vs,[hist] ronin; masterless samurai | high school graduate waiting for another chance to enter university after having failed the yearly entrance examination | person out of work; jobless person | [arch] wanderer; drifter,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+腰砕け,こしくだけ,흐지부지됨,주저앉음,n,[sumo] collapsing in the middle of a bout | breaking down (while in the middle of something); faltering halfway,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,비유 뜻(흐지부지됨)을 대표로 둠
+嫁ぐ,とつぐ,시집가다,,v5g·vi,[dated] to marry (of a woman); to get married (to); to marry into (a family) | [arch] to have sexual intercourse,첫 뜻이 dated,ai_translated,word_ko_overrides.csv,중학 이상 번역
+奉行,ぶぎょう,부교 (에도 시대 행정관),,n,[hist] magistrate; shogunate administrator,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,자동 뜻 검토 (한국 한자어와 뜻·쓰임이 다름)
+畿内,きない,기나이 (교토 인근 지방),,n,[hist] Kinai (the five provinces in the immediate vicinity of Kyoto),첫 뜻이 hist,ai_translated,word_ko_overrides.csv,자동 뜻 검토 (한국 한자어와 뜻·쓰임이 다름)
+騎士,きし,기사,,n,[hist] (medieval) knight | [hist] samurai on horseback,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+忍者,にんじゃ,닌자,,n,[hist] ninja; person trained in ninjutsu and employed for covert purposes in feudal Japan,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+唐,とう,당나라,,n,[hist] Tang dynasty (of China; 618-907); T'ang dynasty | [arch] China; foreign country,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+唐草,からくさ,당초무늬,,n,[abbr] arabesque pattern | toothed medick (Medicago polymorpha),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+昏睡,こんすい,혼수,,n·vi·vs,[med] coma | deep sleep; falling fast asleep,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+魔女狩り,まじょがり,마녀사냥,,n,[hist] witch hunt (persecution of people accused of witchcraft) | witch hunt (persecution of people considered a danger to society),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+坊さん,ぼうさん,스님,,n,[fam·hon] Buddhist priest; monk | [fam] boy,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+坊ちゃん,ぼっちゃん,도련님,,n,[hon] (another's) son; boy; young master | green young man from a well-to-do family; young man innocent of the ways of the world,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+藩,はん,번(에도 시대 영지),,n·n-suf,[hist] han (estate of a daimyo in the Edo and early Meiji periods); feudal domain; fief,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+藩主,はんしゅ,번주,,n,[hist] feudal lord; daimyo,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+藩士,はんし,번사(번의 무사),,n,[hist] retainer of a daimyo,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+侍,さむらい,무사,사무라이,n,[hist] warrior (esp. of military retainers of daimyos in the Edo period); samurai | [col] person with a strong backbone; person that does incredible things; person of considerable talent,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+逓信,ていしん,체신,,n,"[hist] communications (e.g. post, telegraph) | [abbr·hist] Ministry of Communications and Transportation (dissolved in 1949)",첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+小袖,こそで,고소데(소매 좁은 옷),,n,[hist] short sleeved kimono (worn as an undergarment during the Heian period) | padded silk garment,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음 / 첫 뜻이 hist,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+孔子,こうし,공자,,n,[person] Confucius,고유명사 뜻 있음 (person),auto_matched,libhangul 한국 한자어,
+天丼,てんどん,튀김덮밥,,n,[abbr·food] tempura donburi; tempura served over a bowl of rice | [col] (in comedy) repeating the same gag or silly line,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+租界,そかい,조계,,n,[hist] (foreign) concession (in China); settlement,첫 뜻이 hist,auto_matched,libhangul 한국 한자어,
+伺う,うかがう,여쭈다,찾아뵙다,v5u·vt,[hum] to call on someone; to call at a place; to pay a visit | [hum] to ask; to inquire | [hum] to hear; to be told | to implore (a god for an oracle); to seek direction (from your superior),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+継嗣,けいし,후계자,,n,[arch] successor; heir; heiress,첫 뜻이 arch,manual,word_extra.csv,
+頂戴,ちょうだい,받음,주세요,n·vs·vt,[hum] receiving; getting; accepting | [hum] eating; drinking; having | [fam·fem·uk] please (give me; do for me),(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,word_ko_overrides.csv,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+侯,こう,후작,,n·n-suf,[hist] marquis; second highest rank of the five ranks of nobility | [hist] daimyo,첫 뜻이 hist,ai_translated,word_ko_overrides.csv,중학 이상 번역
+官吏,かんり,관리,,n,[dated] government official; public servant; civil servant,첫 뜻이 dated,auto_matched,libhangul 한국 한자어,
+三昧,さんまい,삼매,,n,[Buddh] samadhi (state of intense concentration achieved through meditation) | being immersed in; being absorbed in; indulging in | prone to; apt to,(검토함) 첫 뜻이 특수 분야·옛말이고 일반 뜻이 뒤에 있음,ai_reviewed,libhangul 한국 한자어,자동 검사에 걸렸지만 JMdict 뜻과 대조해 지금 뜻이 맞다고 봄
+朕,ちん,짐(임금이 자기를 이르는 말),,pn,[dated] We,첫 뜻이 dated,manual,word_extra.csv,
