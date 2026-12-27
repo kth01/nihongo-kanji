@@ -36,10 +36,10 @@ PWA 설치와 오프라인 기능은 https 주소에서만 돼요.
 
 ## 라이선스
 
-- **한자·단어·획순 데이터** (`kanji-data/`, `app/data/`): 아래 자료를 합쳐 고친 것이라 원자료의 조건(CC BY-SA)을 따라요. 다시 쓰거나 고쳐서 나눌 때는 출처를 밝히고 같은 조건으로 나눠 주세요.
+- **한자·단어·획순 데이터** (`kanji-data/`, `app/data/`): 아래 자료를 합쳐 고친 것이라, 직접 넣은 한국어 뜻까지 포함해 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)으로 나눠요. 다시 쓰거나 고쳐서 나눌 때는 출처를 밝히고 같은 조건으로 나눠 주세요. 원자료 라이선스 전문과 고지는 [`kanji-data/LICENSE.txt`](kanji-data/LICENSE.txt)에 있어요.
   - 획순: [KanjiVG](https://kanjivg.tagaini.net) © Ulrich Apel, CC BY-SA 3.0
   - 한자 정보·예시 단어: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) · [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) © EDRDG, CC BY-SA 4.0
   - 단어 후리가나: [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana), CC BY-SA
   - 한국 훈음: [libhangul](https://github.com/libhangul/libhangul) hanja.txt © Choe Hwanjin, BSD
-  - 이체자 연결: [Unihan](https://www.unicode.org/charts/unihan.html) © Unicode, Inc.
+  - 이체자 연결: [Unihan](https://www.unicode.org/charts/unihan.html) © Unicode, Inc., Unicode License v3
 - **앱 코드** (`app/*.js`, `*.html`, `*.css`, `kanji-data/tools/`): 아직 라이선스를 정하지 않았어요.

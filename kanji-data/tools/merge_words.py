@@ -257,7 +257,11 @@ with gzip.open(os.path.join(SRC, "JMdict_e.gz")) as f:
                 if not ko and all_on and all(is_kanji(c) for c in keb):
                     ko = korean_word(keb)
                     kt = "한자어" if ko else None
-                word = {"f": keb, "y": reb, "s": segs, "en": gloss}
+                # 영어 뜻은 이 표기·읽기에 쓸 수 있는 첫 뜻 (stagk·stagr 제한이 있는 뜻은 건너뛰어요)
+                sk = next((x for x in senses
+                           if (not ent_text(x, "stagk") or keb in ent_text(x, "stagk"))
+                           and (not ent_text(x, "stagr") or reb in ent_text(x, "stagr"))), s0)
+                word = {"f": keb, "y": reb, "s": segs, "en": "; ".join(ent_text(sk, "gloss")[:3])}
                 if ko: word["ko"] = ko; word["kt"] = kt
                 for text, cl in info:
                     if text in JOYO and cl:

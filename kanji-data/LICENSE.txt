@@ -1,0 +1,81 @@
+나의 한자 사전 — 데이터 라이선스
+================================
+
+이 폴더(kanji-data/)와 앱 데이터(app/data/)는 아래 공개 자료를 합치고 고친 것이에요.
+여기에 한국어 뜻·훈음을 더하고 고친 부분까지 포함해, 이 데이터 전체를
+Creative Commons 저작자표시-동일조건변경허락 4.0 국제 (CC BY-SA 4.0) 로 나눠요.
+  https://creativecommons.org/licenses/by-sa/4.0/deed.ko
+
+다시 쓰거나 고쳐서 나눌 때는
+  1) 아래 원자료 출처를 모두 함께 밝히고,
+  2) 고친 결과도 CC BY-SA 4.0 (또는 호환되는 라이선스) 로 나눠 주세요.
+
+앱 코드(app/*.js, *.html, *.css, kanji-data/tools/)는 이 라이선스에 들어가지 않아요.
+
+
+원자료
+------
+
+1. KANJIDIC2 · JMdict — 한자 정보, 예시 단어, 읽기, 영어 뜻
+   © Electronic Dictionaries Research Group (EDRDG)
+   CC BY-SA 4.0 — https://www.edrdg.org/edrdg/licence.html
+   https://www.edrdg.org/wiki/index.php/KANJIDIC_Project
+   https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+
+   This publication has included material from the JMdict and KANJIDIC
+   dictionary files in accordance with the licence provisions of the
+   Electronic Dictionaries Research Group. See https://www.edrdg.org/
+
+2. JmdictFurigana — 단어의 글자별 후리가나
+   Doublevil, https://github.com/Doublevil/JmdictFurigana
+   JMdict과 같은 라이선스 (Creative Commons Attribution-ShareAlike)
+
+3. KanjiVG — 획순 경로, 획 번호 위치
+   © Ulrich Apel, https://kanjivg.tagaini.net
+   CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+   (CC BY-SA 3.0 은 고친 결과를 4.0 으로 나누는 것을 허락해요)
+
+4. libhangul hanja.txt — 한국 훈음, 한국 한자어 목록
+   https://github.com/libhangul/libhangul (data/hanja/hanja.txt)
+   BSD 3-Clause 라이선스, 원문은 아래와 같아요.
+
+   Copyright (c) 2005,2006 Choe Hwanjin
+   All rights reserved.
+
+   Redistribution and use in source and binary forms, with or without
+   modification, are permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+   2. Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+   3. Neither the name of the author nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+   AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+   IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+   ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+   LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+   CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+   SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+   CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+   POSSIBILITY OF SUCH DAMAGE.
+
+5. Unihan 데이터베이스 — 신자체·구자체·이체자 연결, 한국음 대조
+   © Unicode, Inc. (Unicode 18.0.0, Unihan_Readings.txt · Unihan_Variants.txt)
+   Unicode License v3 — https://www.unicode.org/license.txt
+   이용 조건: https://www.unicode.org/terms_of_use.html
+   Unicode and the Unicode Logo are registered trademarks of Unicode, Inc.
+   in the U.S. and other countries.
+
+
+한국어 뜻에 대해
+----------------
+한국어 뜻은 공개 일한사전이 없어서, libhangul 의 한국 한자어 목록으로 자동으로 맞추거나
+JMdict 영어 뜻을 보고 옮긴 것이에요. 사람이 사전과 한 줄씩 대조한 것은 아니라
+틀린 뜻이 남아 있을 수 있어요. 단어마다 출처와 상태는 kanji-data/word_review.csv 에 있어요.

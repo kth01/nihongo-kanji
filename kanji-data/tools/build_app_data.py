@@ -55,6 +55,11 @@ if os.path.exists(wpath):
     with open(os.path.join(OUT, "words.json"), "w", encoding="utf-8") as f:
         json.dump(slim_w, f, ensure_ascii=False, separators=(",", ":"))
 
+# 데이터 라이선스 파일도 앱 폴더에 같이 둬요 (배포되는 데이터 옆에 출처·조건이 있어야 해요)
+lic = os.path.join(SRC, "LICENSE.txt")
+if os.path.exists(lic):
+    open(os.path.join(OUT, "LICENSE.txt"), "w", encoding="utf-8", newline="\n").write(open(lic, encoding="utf-8").read())
+
 for name in ("kanji.json", "strokes.json", "words.json"):
     print(name, round(os.path.getsize(os.path.join(OUT, name)) / 1024), "KB")
 
