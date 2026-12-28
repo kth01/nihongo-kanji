@@ -2479,7 +2479,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "일찍 조",
+  "hunum": "이를 조",
   "all_hunum": [
    "일찍 조",
    "새벽 조",
@@ -2490,7 +2490,7 @@
   "readings": {
    "조": 318
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "065e9.svg",
   "kvg_strokes": 6,
@@ -2936,7 +2936,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "숲 삼",
+  "hunum": "수풀 삼",
   "all_hunum": [
    "숲 삼",
    "나무빽빽할 삼"
@@ -2946,7 +2946,7 @@
   "readings": {
    "삼": 110
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "068ee.svg",
   "kvg_strokes": 12,
@@ -5458,7 +5458,7 @@
   ],
   "base": "數",
   "source": "구자체 數",
-  "hunum": "셀 수",
+  "hunum": "셈 수",
   "all_hunum": [
    "셀 수",
    "자주 삭",
@@ -5474,7 +5474,7 @@
    "수": 1626,
    "삭": 41
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "06570.svg",
   "kvg_strokes": 13,
@@ -11886,7 +11886,7 @@
   ],
   "base": "區",
   "source": "구자체 區",
-  "hunum": "구역 구",
+  "hunum": "구분할 구",
   "all_hunum": [
    "구역 구",
    "감출 구",
@@ -11897,7 +11897,7 @@
   "readings": {
    "구": 406
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "0533a.svg",
   "kvg_strokes": 4,
@@ -13061,7 +13061,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "비롯할 시",
+  "hunum": "비로소 시",
   "all_hunum": [
    "비롯할 시",
    "비로소 시",
@@ -13074,7 +13074,7 @@
   "readings": {
    "시": 480
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "059cb.svg",
   "kvg_strokes": 8,
@@ -16291,7 +16291,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "괴로울 고",
+  "hunum": "쓸 고",
   "all_hunum": [
    "쓸 고",
    "괴로울 고"
@@ -16301,7 +16301,7 @@
   "readings": {
    "고": 698
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "082e6.svg",
   "kvg_strokes": 8,
@@ -17532,7 +17532,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "널빤지 판",
+  "hunum": "널 판",
   "all_hunum": [
    "널빤지 판",
    "널조각 판",
@@ -17544,7 +17544,7 @@
   "readings": {
    "판": 1470
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "0677f.svg",
   "kvg_strokes": 8,
@@ -17869,7 +17869,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "초 초",
+  "hunum": "분초 초",
   "all_hunum": [
    "초 초",
    "까끄라기 묘",
@@ -17881,7 +17881,7 @@
    "초": 70,
    "묘": 0
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "079d2.svg",
   "kvg_strokes": 9,
@@ -21096,7 +21096,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "열매 과",
+  "hunum": "실과 과",
   "all_hunum": [
    "열매 과",
    "실과 과",
@@ -21107,7 +21107,7 @@
   "readings": {
    "과": 1294
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "0679c.svg",
   "kvg_strokes": 8,
@@ -21647,7 +21647,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "해칠 해",
+  "hunum": "해할 해",
   "all_hunum": [
    "해칠 해",
    "해할 해",
@@ -21659,7 +21659,7 @@
   "readings": {
    "해": 778
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "05bb3.svg",
   "kvg_strokes": 10,
@@ -23242,7 +23242,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "질 패",
+  "hunum": "패할 패",
   "all_hunum": [
    "질 패",
    "헐어질 패",
@@ -23256,7 +23256,7 @@
   "readings": {
    "패": 412
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "06557.svg",
   "kvg_strokes": 11,
@@ -23779,7 +23779,7 @@
   ],
   "base": "單",
   "source": "구자체 單",
-  "hunum": "홀 단",
+  "hunum": "홑 단",
   "all_hunum": [
    "홀 단",
    "홀로 단",
@@ -23791,7 +23791,7 @@
    "단": 939,
    "선": 3
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "05358.svg",
   "kvg_strokes": 9,
@@ -23861,7 +23861,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "떼 대",
+  "hunum": "무리 대",
   "all_hunum": [
    "군대 대",
    "떼 대"
@@ -23871,7 +23871,7 @@
   "readings": {
    "대": 1096
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "0968a.svg",
   "kvg_strokes": 12,
@@ -25900,7 +25900,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "웃을 소",
+  "hunum": "웃음 소",
   "all_hunum": [
    "웃을 소",
    "웃음 소"
@@ -25910,7 +25910,7 @@
   "readings": {
    "소": 274
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "07b11.svg",
   "kvg_strokes": 10,
@@ -26788,7 +26788,7 @@
   ],
   "base": "德",
   "source": "구자체 德",
-  "hunum": "덕 덕",
+  "hunum": "큰 덕",
   "all_hunum": [
    "덕 덕",
    "큰 덕"
@@ -26798,7 +26798,7 @@
   "readings": {
    "덕": 848
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "05fb3.svg",
   "kvg_strokes": 14,
@@ -27208,7 +27208,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "깃발 기",
+  "hunum": "기 기",
   "all_hunum": [
    "깃발 기",
    "기 기"
@@ -27218,7 +27218,7 @@
   "readings": {
    "기": 710
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "065d7.svg",
   "kvg_strokes": 14,
@@ -30754,7 +30754,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "지킬 호",
+  "hunum": "도울 호",
   "all_hunum": [
    "지킬 호",
    "보호할 호",
@@ -30766,7 +30766,7 @@
   "readings": {
    "호": 920
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "08b77.svg",
   "kvg_strokes": 20,
@@ -33296,7 +33296,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "아내 부",
+  "hunum": "며느리 부",
   "all_hunum": [
    "아내 부",
    "며느리 부"
@@ -33306,7 +33306,7 @@
   "readings": {
    "부": 560
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "05a66.svg",
   "kvg_strokes": 11,
@@ -43075,7 +43075,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "성스러울 성",
+  "hunum": "성인 성",
   "all_hunum": [
    "성스러울 성",
    "성인 성",
@@ -43088,7 +43088,7 @@
   "readings": {
    "성": 1498
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "08056.svg",
   "kvg_strokes": 13,
@@ -44606,7 +44606,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "위장 위",
+  "hunum": "밥통 위",
   "all_hunum": [
    "위장 위",
    "밥통 위",
@@ -44618,7 +44618,7 @@
   "readings": {
    "위": 306
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "080c3.svg",
   "kvg_strokes": 9,
@@ -46331,7 +46331,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "살필 독",
+  "hunum": "감독할 독",
   "all_hunum": [
    "살필 독",
    "감독할 독"
@@ -46341,7 +46341,7 @@
   "readings": {
    "독": 284
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "07763.svg",
   "kvg_strokes": 13,
@@ -53453,8 +53453,8 @@
   "readings": {
    "촬": 138
   },
-  "status": "자동",
-  "note": "",
+  "status": "검토완료",
+  "note": "일본어에서는 '사진 찍을'(撮影 촬영)",
   "kvg_file": "064ae.svg",
   "kvg_strokes": 15,
   "stroke_check": "일치"
@@ -61684,7 +61684,7 @@
   ],
   "base": "嶽",
   "source": "구자체 嶽",
-  "hunum": "높은 산 악",
+  "hunum": "큰 산 악",
   "all_hunum": [
    "높은 산 악",
    "큰산 악"
@@ -61694,7 +61694,7 @@
   "readings": {
    "악": 142
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "05cb3.svg",
   "kvg_strokes": 8,
@@ -65847,7 +65847,7 @@
   ],
   "base": "瀧",
   "source": "구자체 瀧",
-  "hunum": "젖을 롱",
+  "hunum": "비 올 롱",
   "all_hunum": [
    "젖을 롱",
    "적실 롱"
@@ -65857,8 +65857,8 @@
   "readings": {
    "롱": 0
   },
-  "status": "자동",
-  "note": "",
+  "status": "검토완료",
+  "note": "일본어에서는 '폭포'(たき)",
   "kvg_file": "06edd.svg",
   "kvg_strokes": 13,
   "stroke_check": "일치"
@@ -66742,7 +66742,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "제단 단",
+  "hunum": "단 단",
   "all_hunum": [
    "제단 단",
    "제터 단"
@@ -66752,7 +66752,7 @@
   "readings": {
    "단": 332
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "058c7.svg",
   "kvg_strokes": 16,
@@ -67808,8 +67808,8 @@
   "readings": {
    "관": 28
   },
-  "status": "자동",
-  "note": "",
+  "status": "검토완료",
+  "note": "罐의 신자체. 일본어에서는 '캔·깡통'",
   "kvg_file": "07f36.svg",
   "kvg_strokes": 6,
   "stroke_check": "일치"
@@ -76949,7 +76949,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "그물 라",
+  "hunum": "벌릴 라",
   "all_hunum": [
    "그물 라",
    "새 그물 나",
@@ -76960,7 +76960,7 @@
   "readings": {
    "라": 1086
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "07f85.svg",
   "kvg_strokes": 19,
@@ -80310,7 +80310,7 @@
   ],
   "base": null,
   "source": "직접",
-  "hunum": "아저씨 숙",
+  "hunum": "아재비 숙",
   "all_hunum": [
    "아저씨 숙",
    "아재비 숙",
@@ -80323,7 +80323,7 @@
   "readings": {
    "숙": 182
   },
-  "status": "자동",
+  "status": "검토완료",
   "note": "",
   "kvg_file": "053d4.svg",
   "kvg_strokes": 8,
@@ -90170,7 +90170,7 @@
    "형": 2
   },
   "status": "검토완료",
-  "note": "",
+  "note": "일본어에서는 '도리·자릿수'(けた)",
   "kvg_file": "06841.svg",
   "kvg_strokes": 10,
   "stroke_check": "일치"

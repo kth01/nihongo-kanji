@@ -54,7 +54,7 @@
 車,수레 차,검토완료,수레 거로도 읽음 (自轉車 자전거),차/거,수레 거 / 그물 거 / 잇몸 거 / 수레 차,직접,1학년,7,333,シャ,くるま,car,08eca.svg,7,일치
 石,돌 석,자동,,석,돌 석,직접,1학년,5,342,セキ、シャク、コク,いし,stone,077f3.svg,5,일치
 足,발 족,자동,,족/주,발 족,직접,1학년,7,343,ソク,あし、た.りる、た.る、た.す,leg; foot; be sufficient; counter for pairs of footwear,08db3.svg,7,일치
-早,일찍 조,자동,,조,일찍 조 / 새벽 조 / 이를 조,직접,1학년,6,402,ソウ、サッ,はや.い、はや、はや-、はや.まる、はや.める、さ-,early; fast,065e9.svg,6,일치
+早,이를 조,검토완료,,조,일찍 조 / 새벽 조 / 이를 조,직접,1학년,6,402,ソウ、サッ,はや.い、はや、はや-、はや.まる、はや.める、さ-,early; fast,065e9.svg,6,일치
 白,흰 백,자동,,백/배,흰 백,직접,1학년,5,483,ハク、ビャク,しろ、しら-、しろ.い,white,0767d.svg,5,일치
 字,글자 자,자동,,자,글자 자,직접,1학년,6,485,ジ,あざ、あざな、-な,character; letter; word; section of village,05b57.svg,6,일치
 音,소리 음,자동,,음,소리 음 / 편지 음 / 음악 음,직접,1학년,9,491,オン、イン、-ノン,おと、ね,sound; noise,097f3.svg,9,일치
@@ -65,7 +65,7 @@
 青,푸를 청,자동,,청,푸를 청,구자체 靑 (수동),1학년,8,589,セイ、ショウ,あお、あお-、あお.い,blue; green,09752.svg,8,일치
 竹,대 죽,자동,,죽,대 죽,직접,1학년,6,593,チク,たけ,bamboo,07af9.svg,6,일치
 右,오른쪽 우,자동,,우,오른쪽 우 / 높일 우 / 강할 우 / 도울 우,직접,1학년,5,602,ウ、ユウ,みぎ,right,053f3.svg,5,일치
-森,숲 삼,자동,,삼,숲 삼 / 나무빽빽할 삼,직접,1학년,12,609,シン,もり,forest; woods,068ee.svg,12,일치
+森,수풀 삼,검토완료,,삼,숲 삼 / 나무빽빽할 삼,직접,1학년,12,609,シン,もり,forest; woods,068ee.svg,12,일치
 左,왼 좌,자동,,좌,왼 좌 / 왼쪽 좌,직접,1학년,5,630,サ、シャ,ひだり,left,05de6.svg,5,일치
 休,쉴 휴,자동,,휴,쉴 휴,직접,1학년,6,642,キュウ,やす.む、やす.まる、やす.める,rest; day off; retire; sleep,04f11.svg,6,일치
 林,수풀 림,자동,,림/임,수풀 림 / 수풀 림 임 / 더북더북 날 림 임,직접,1학년,8,656,リン,はやし,grove; forest,06797.svg,8,일치
@@ -122,7 +122,7 @@
 家,집 가,자동,,가,집 가,직접,2학년,10,133,カ、ケ,いえ、や、うち,house; home; family; professional; expert; performer,05bb6.svg,10,일치
 話,말할 화,자동,,화,말할 화 / 이야기 화,직접,2학년,13,134,ワ,はな.す、はなし,tale; talk,08a71.svg,13,일치
 多,많을 다,자동,,다,많을 다,직접,2학년,6,139,タ,おお.い、まさ.に、まさ.る,many; frequent; much,0591a.svg,6,일치
-数,셀 수,자동,,수/삭/촉,셀 수 / 자주 삭 / 헤아릴 수 / 수죄할 수 / 몇 수 / 이치 수 / 자주 수,구자체 數,2학년,13,148,スウ、ス、サク、ソク、シュ,かず、かぞ.える、しばしば、せ.める、わずらわ.しい,number; strength; fate; law; figures,06570.svg,13,일치
+数,셈 수,검토완료,,수/삭/촉,셀 수 / 자주 삭 / 헤아릴 수 / 수죄할 수 / 몇 수 / 이치 수 / 자주 수,구자체 數,2학년,13,148,スウ、ス、サク、ソク、シュ,かず、かぞ.える、しばしば、せ.める、わずらわ.しい,number; strength; fate; law; figures,06570.svg,13,일치
 記,기록할 기,자동,,기,기록할 기,직접,2학년,10,149,キ,しる.す,scribe; account; narrative,08a18.svg,10,일치
 北,북녘 북,자동,,북/배,달아날 배 / 북녘 북 / 달아날 북,직접,2학년,5,153,ホク,きた,north,05317.svg,5,일치
 午,낮 오,자동,,오,낮 오 / 남쪽 오 / 말 오,직접,2학년,4,154,ゴ,うま,noon; sign of the horse; 11AM-1PM; seventh sign of Chinese zodiac,05348.svg,4,일치
@@ -270,7 +270,7 @@
 平,평평할 평,자동,,평/편,평탄할 평 / 바를 평 / 고를 평 / 다스릴 평 / 쉬울 평 / 풍년 평 / 화친할 평 / 재관관 평 / 평평할 평,직접,3학년,5,128,ヘイ、ビョウ、ヒョウ,たい.ら、たい.らげる、ひら,even; flat; peace,05e73.svg,5,일치
 世,인간 세,자동,,세,세상 세 / 평생 세 / 백년 세 / 인간 세,직접,3학년,5,135,セイ、セ、ソウ,よ,generation; world; society; public,04e16.svg,5,일치
 受,받을 수,자동,,수,이을 수 / 얻을 수 / 담을 수 / 받을 수,직접,3학년,8,136,ジュ,う.ける、-う.け、う.かる,accept; undergo; answer (phone); take; get; catch; receive,053d7.svg,8,일치
-区,구역 구,자동,,구/우,구역 구 / 감출 구 / 지경 구,구자체 區,3학년,4,137,ク、オウ、コウ,,ward; district,0533a.svg,4,일치
+区,구분할 구,검토완료,,구/우,구역 구 / 감출 구 / 지경 구,구자체 區,3학년,4,137,ク、オウ、コウ,,ward; district,0533a.svg,4,일치
 県,고을 현,검토완료,,현,매달릴 현 / 끊어질 현 / 고을 현,구자체 縣,3학년,9,140,ケン,か.ける,prefecture,0770c.svg,9,일치
 進,나아갈 진,자동,,진,나아갈 진,직접,3학년,11,142,シン,すす.む、すす.める,advance; proceed; progress; promote,09032.svg,11,일치
 安,편안 안,자동,,안,편안 안 / 편안할 안 / 어찌 안,직접,3학년,6,144,アン,やす.い、やす.まる、やす、やす.らか,relax; cheap; low; quiet; rested; contented; peaceful,05b89.svg,6,일치
@@ -296,7 +296,7 @@
 感,느낄 감,자동,,감,감동할 감 / 찌를 감 / 깨달을 감 / 느낄 감,직접,3학년,13,233,カン,,emotion; feeling; sensation,0611f.svg,13,일치
 投,던질 투,자동,,투,던질 투 / 버릴 투 / 줄 투 / 의탁할 투,직접,3학년,7,236,トウ,な.げる、-な.げ,throw; discard; abandon; launch into; join; invest in; hurl; give up; sell at a loss,06295.svg,7,일치
 打,칠 타,자동,,타/정,때릴 타 / 칠 타,직접,3학년,5,239,ダ、ダース,う.つ、う.ち-、ぶ.つ,strike; hit; knock; pound; dozen,06253.svg,5,일치
-始,비롯할 시,자동,,시,비롯할 시 / 비로소 시 / 처음 시 / 시작할 시 / 별이름 시,직접,3학년,8,244,シ,はじ.める、-はじ.める、はじ.まる,commence; begin,059cb.svg,8,일치
+始,비로소 시,검토완료,,시,비롯할 시 / 비로소 시 / 처음 시 / 시작할 시 / 별이름 시,직접,3학년,8,244,シ,はじ.める、-はじ.める、はじ.まる,commence; begin,059cb.svg,8,일치
 島,섬 도,자동,,도,섬 도,직접,3학년,10,245,トウ,しま,island,05cf6.svg,10,일치
 両,두 량,자동,,량/양,두 량 / 둘 량 / 두 량 양 / 둘 양,구자체 兩,3학년,6,247,リョウ,てる、ふたつ,"both; old Japanese coin; counter for carriages (e.g., in a train); two",04e21.svg,6,일치
 式,법 식,자동,,식,법 식 / 쓸 식 / 제도 식 / 수레 앞 가로막대 식,직접,3학년,6,251,シキ,,style; ceremony; rite; function; method; system; form; expression,05f0f.svg,6,일치
@@ -369,7 +369,7 @@
 館,객사 관,자동,,관,객사 관,직접,3학년,16,613,カン,やかた、たて,building; mansion; large building; palace,09928.svg,16,일치
 屋,집 옥,자동,,옥,집 옥 / 지붕 옥 / 거북 덮개 옥,직접,3학년,9,616,オク,や,roof; house; shop; dealer; seller,05c4b.svg,9,일치
 根,뿌리 근,자동,,근,뿌리 근,직접,3학년,10,620,コン,ね、-ね,root; radical; head (pimple),06839.svg,10,일치
-苦,괴로울 고,자동,,고,쓸 고 / 괴로울 고,직접,3학년,8,623,ク,くる.しい、-ぐる.しい、くる.しむ、くる.しめる、にが.い、にが.る,suffering; trial; worry; hardship; feel bitter; scowl,082e6.svg,8,일치
+苦,쓸 고,검토완료,,고,쓸 고 / 괴로울 고,직접,3학년,8,623,ク,くる.しい、-ぐる.しい、くる.しむ、くる.しめる、にが.い、にが.る,suffering; trial; worry; hardship; feel bitter; scowl,082e6.svg,8,일치
 具,갖출 구,자동,,구,갖출 구,직접,3학년,8,629,グ,そな.える、つぶさ.に,"tool; utensil; means; possess; ingredients; counter for armor, suits, sets of furniture",05177.svg,8,일치
 鉄,쇠 철,자동,,철,쇠 철,구자체 鐵,3학년,13,672,テツ,くろがね,iron,09244.svg,13,일치
 返,돌이킬 반,자동,,반,돌이킬 반 / 돌아올 반,직접,3학년,7,685,ヘン,かえ.す、-かえ.す、かえ.る、-かえ.る,return; answer; fade; repay,08fd4.svg,7,일치
@@ -398,7 +398,7 @@
 坂,언덕 판,자동,,판,언덕 판 / 산비탈 판 / 순나라 서울이름 판,직접,3학년,7,865,ハン,さか,slope; incline; hill,05742.svg,7,일치
 服,옷 복,자동,,복,옷 복 / 입을 복,직접,3학년,8,873,フク,,clothing; admit; obey; discharge,0670d.svg,8,일치
 息,숨쉴 식,자동,,식,숨쉴 식 / 그칠 식 / 자식 식 / 기를 식,직접,3학년,10,882,ソク,いき,breath; respiration; son; interest (on money); rest; coming to an end,0606f.svg,10,일치
-板,널빤지 판,자동,,판,널빤지 판 / 널조각 판 / 널기와 판 / 풍류이름 판,직접,3학년,8,926,ハン、バン,いた,plank; board; plate; stage,0677f.svg,8,일치
+板,널 판,검토완료,,판,널빤지 판 / 널조각 판 / 널기와 판 / 풍류이름 판,직접,3학년,8,926,ハン、バン,いた,plank; board; plate; stage,0677f.svg,8,일치
 列,줄 렬,자동,,렬/열,줄 렬 / 벌일 렬 / 벌릴 렬 열 / 무리에 들어갈 렬 열 / 항렬 렬 열 / 베풀 렬 열 / 벌일 열,직접,3학년,6,927,レツ、レ,,file; row; rank; tier; column,05217.svg,6,일치
 遊,놀 유,자동,,유,놀 유 / 벗 사귈 유,직접,3학년,12,941,ユウ、ユ,あそ.ぶ、あそ.ばす,play,0904a.svg,12,일치
 君,임금 군,자동,,군,임금 군,직접,3학년,7,947,クン,きみ、-ぎみ,mister; you; ruler; male name suffix,0541b.svg,7,일치
@@ -406,7 +406,7 @@
 章,글 장,자동,,장,문채 장 / 글 장,직접,3학년,11,990,ショウ,,badge; chapter; composition; poem; design,07ae0.svg,11,일치
 酒,술 주,자동,,주,술 주,직접,3학년,10,1006,シュ,さけ、さか-,sake; alcohol,09152.svg,10,일치
 悲,슬플 비,자동,,비,슬플 비,직접,3학년,12,1014,ヒ,かな.しい、かな.しむ,grieve; sad; deplore; regret,060b2.svg,12,일치
-秒,초 초,자동,,초/묘,초 초 / 까끄라기 묘 / 시간 단위 초,직접,3학년,9,1015,ビョウ,,second (1/60 minute),079d2.svg,9,일치
+秒,분초 초,검토완료,,초/묘,초 초 / 까끄라기 묘 / 시간 단위 초,직접,3학년,9,1015,ビョウ,,second (1/60 minute),079d2.svg,9,일치
 暗,어두울 암,자동,,암,어두울 암 / 몰래 암 / 어리석을 암,직접,3학년,13,1040,アン,くら.い、くら.む、くれ.る,darkness; disappear; shade; informal; grow dark; be blinded,06697.svg,13,일치
 勉,힘쓸 면,자동,,면,힘쓸 면,직접,3학년,10,1066,ベン,つと.める,exertion; endeavour; encourage; strive; make effort; diligent,052c9.svg,10,일치
 陽,볕 양,자동,,양,볕 양 / 드러낼 양 / 시월 양 / 거짓 양,직접,3학년,12,1071,ヨウ,ひ,sunshine; yang principle; positive; male; heaven; daytime,0967d.svg,12,일치
@@ -479,7 +479,7 @@
 変,변할 변,자동,,변,변할 변,구자체 變,4학년,9,238,ヘン,か.わる、か.わり、か.える,unusual; change; strange,05909.svg,9,일치
 各,각각 각,자동,,각,각각 각,직접,4학년,6,243,カク,おのおの,each; every; either,05404.svg,6,일치
 挙,들 거,자동,,거,들 거 / 받들 거 / 움직일 거 / 일걸을 거,구자체 擧,4학년,10,257,キョ,あ.げる、あ.がる、こぞ.る,raise; plan; project; behavior; actions,06319.svg,10,일치
-果,열매 과,자동,,과,열매 과 / 실과 과 / 과실 과,직접,4학년,8,258,カ,は.たす、はた.す、-は.たす、は.てる、-は.てる、は.て,fruit; reward; carry out; achieve; complete; end; finish; succeed,0679c.svg,8,일치
+果,실과 과,검토완료,,과,열매 과 / 실과 과 / 과실 과,직접,4학년,8,258,カ,は.たす、はた.す、-は.たす、は.てる、-は.てる、は.て,fruit; reward; carry out; achieve; complete; end; finish; succeed,0679c.svg,8,일치
 必,반드시 필,자동,,필,반드시 필 / 오로지 필 / 살필 필 / 기약 필,직접,4학년,5,265,ヒツ,かなら.ず,invariably; certain; inevitable,05fc5.svg,5,일치
 争,다툴 쟁,자동,,쟁,다툴 쟁 / 다스릴 쟁 / 분별할 쟁,구자체 爭,4학년,6,271,ソウ,あらそ.う、いか.でか,contend; dispute; argue,04e89.svg,6,일치
 無,없을 무,자동,,무,없을 무,직접,4학년,12,274,ム、ブ,な.い,nothingness; none; ain't; nothing; nil; not,07121.svg,12,일치
@@ -491,7 +491,7 @@
 説,말씀 설,검토완료,달랠 세(遊說 유세) · 기쁠 열로도 읽음,설/세/열,말씀 설 / 달랠 세 / 쉴 세 / 말씀 세 / 기꺼울 열 / 말씀 열,이체자 說 (ZVariant),4학년,14,326,セツ、ゼイ,と.く,opinion; theory; explanation; rumor,08aac.svg,14,일치
 夫,지아비 부,검토완료,,부,사나이 부 / 지아비 부,직접,4학년,4,335,フ、フウ、ブ,おっと、それ,husband; man,0592b.svg,4,일치
 井,우물 정,자동,,정,우물 정 / 단정할 정 / 괘 이름 정 / 천정 정 / 저자 정,직접,4학년,4,339,セイ、ショウ,い,well; well crib; town; community,04e95.svg,4,일치
-害,해칠 해,자동,,해/할,해칠 해 / 해할 해 / 시기할 해 / 죽일 해,직접,4학년,10,358,ガイ,,harm; injury,05bb3.svg,10,일치
+害,해할 해,검토완료,,해/할,해칠 해 / 해할 해 / 시기할 해 / 죽일 해,직접,4학년,10,358,ガイ,,harm; injury,05bb3.svg,10,일치
 副,버금 부,자동,,부/복,버금 부,직접,4학년,11,360,フク,,vice-; assistant; aide; duplicate; copy,0526f.svg,11,일치
 席,자리 석,자동,,석,자리 석,직접,4학년,10,370,セキ,むしろ,seat; mat; occasion; place,05e2d.svg,10,일치
 残,남을 잔,검토완료,,잔,해칠 잔 / 나머지 잔,구자체 殘,4학년,10,380,ザン、サン,のこ.る、のこ.す、そこな.う、のこ.り,remainder; leftover; balance,06b8b.svg,10,일치
@@ -527,7 +527,7 @@
 阪,언덕 판,자동,,판,산비탈 판 / 언덕 판,직접,4학년,7,503,ハン,さか,heights; slope,0962a.svg,7,일치
 候,기후 후,자동,,후,물을 후 / 기후 후,직접,4학년,10,510,コウ,そうろう,climate; season; weather; wait for; expect,05019.svg,10,일치
 満,찰 만,자동,,만,찰 만,구자체 滿,4학년,12,515,マン、バン,み.ちる、み.つ、み.たす,full; fullness; enough; satisfy,06e80.svg,12,일치
-敗,질 패,자동,,패,질 패 / 헐어질 패 / 무너질 패 / 깨어질 패 / 썪을 패 / 패할 패,직접,4학년,11,516,ハイ,やぶ.れる,failure; defeat; reversal,06557.svg,11,일치
+敗,패할 패,검토완료,,패,질 패 / 헐어질 패 / 무너질 패 / 깨어질 패 / 썪을 패 / 패할 패,직접,4학년,11,516,ハイ,やぶ.れる,failure; defeat; reversal,06557.svg,11,일치
 管,피리 관,자동,,관,피리 관 / 대통 관,직접,4학년,14,517,カン,くだ,pipe; tube; wind instrument; drunken talk; control; jurisdiction,07ba1.svg,14,일치
 兵,군사 병,자동,,병,군사 병,직접,4학년,7,522,ヘイ、ヒョウ,つわもの,soldier; private; troops; army; warfare; strategy; tactics,05175.svg,7,일치
 器,그릇 기,자동,,기,그릇 기,직접,4학년,15,525,キ,うつわ,utensil; vessel; receptacle; implement; instrument; ability; container; tool; set,05668.svg,15,일치
@@ -539,9 +539,9 @@
 材,재목 재,자동,,재,재목 재 / 늘미 재 / 성품 재 / 재주 재,직접,4학년,7,565,ザイ,,lumber; log; timber; wood; materials; ingredients; talent,06750.svg,7,일치
 健,굳셀 건,자동,,건/견,굳셀 건 / 병 없을 건 / 탐할 건,직접,4학년,11,572,ケン,すこ.やか,healthy; health; strength; persistence,05065.svg,11,일치
 飛,날 비,자동,,비,날 비,직접,4학년,9,580,ヒ,と.ぶ、と.ばす、-と.ばす,fly; skip (pages); scatter,098db.svg,9,일치
-単,홀 단,자동,,단/선,홀 단 / 홀로 단 / 고을이름 선,구자체 單,4학년,9,586,タン,ひとえ,simple; one; single; merely,05358.svg,9,일치
+単,홑 단,검토완료,,단/선,홀 단 / 홀로 단 / 고을이름 선,구자체 單,4학년,9,586,タン,ひとえ,simple; one; single; merely,05358.svg,9,일치
 完,완전할 완,자동,,완,완전할 완 / 끝날 완 / 지킬 완,직접,4학년,7,595,カン,,perfect; completion; end,05b8c.svg,7,일치
-隊,떼 대,자동,,대,군대 대 / 떼 대,직접,4학년,12,605,タイ,,regiment; party; company; squad,0968a.svg,12,일치
+隊,무리 대,검토완료,,대,군대 대 / 떼 대,직접,4학년,12,605,タイ,,regiment; party; company; squad,0968a.svg,12,일치
 競,다툴 경,자동,,경,겨룰 경 / 다툴 경,직접,4학년,20,610,キョウ、ケイ,きそ.う、せ.る、くら.べる,emulate; compete with; bid; sell at auction; bout; contest; race,07af6.svg,20,일치
 給,넉넉할 급,자동,,급,넉넉할 급 / 줄 급,직접,4학년,12,615,キュウ,たま.う、たも.う、-たま.え,salary; wage; gift; allow; grant; bestow on,07d66.svg,12,일치
 辞,말씀 사,자동,,사,말 사 / 말씀 사,구자체 辭,4학년,13,633,ジ,や.める、いな.む,resign; word; term; expression,08f9e.svg,13,일치
@@ -586,7 +586,7 @@
 街,거리 가,자동,,가,거리 가,직접,4학년,12,891,ガイ、カイ,まち,boulevard; street; town,08857.svg,12,일치
 願,원할 원,자동,,원,하고자할 원 / 바랄 원 / 생각할 원 / 원할 원,직접,4학년,19,894,ガン,ねが.う、-ねがい,petition; request; vow; wish; hope,09858.svg,19,일치
 希,바랄 희,자동,,희,바랄 희,직접,4학년,7,896,キ、ケ,まれ、こいねが.う,hope; beg; request; pray; beseech; Greece; dilute (acid); rare; few; phenomenal,05e0c.svg,7,일치
-笑,웃을 소,자동,,소,웃을 소 / 웃음 소,직접,4학년,10,913,ショウ,わら.う、え.む,laugh,07b11.svg,10,일치
+笑,웃음 소,검토완료,,소,웃을 소 / 웃음 소,직접,4학년,10,913,ショウ,わら.う、え.む,laugh,07b11.svg,10,일치
 束,묶을 속,자동,,속,묶을 속 / 단나무 속 / 약속할 속 / 비단 다섯끝 속,직접,4학년,7,918,ソク,たば、たば.ねる、つか、つか.ねる,bundle; sheaf; ream; tie in bundles; govern; manage; control,0675f.svg,7,일치
 仲,버금 중,자동,,중,버금 중,직접,4학년,6,919,チュウ,なか,go-between; relationship,04ef2.svg,6,일치
 栄,영화 영,검토완료,,영,꽃 영 / 영화로울 영 / 오동나무 영 / 추녀 영 / 꽃다울 영,구자체 榮,4학년,9,920,エイ、ヨウ,さか.える、は.え、-ば.え、は.える、え,flourish; prosperity; honor; glory; splendor,06804.svg,9,일치
@@ -606,7 +606,7 @@
 典,법 전,자동,,전,책 전 / 법 전 / 맡을 전 / 도덕 전,직접,4학년,8,1055,テン、デン,ふみ、のり,code; ceremony; law; rule,05178.svg,8,일치
 賀,하례할 하,검토완료,,하,축하할 하 / 하례할 하,직접,4학년,12,1056,ガ,,congratulations; joy,08cc0.svg,12,일치
 縄,노끈 승,자동,,승,노끈 승 / 법 승 / 다스릴 승 / 이을 승,구자체 繩,4학년,15,1075,ジョウ,なわ、ただ.す,straw rope; cord,07e04.svg,15,일치
-徳,덕 덕,자동,,덕,덕 덕 / 큰 덕,구자체 德,4학년,14,1091,トク,,benevolence; virtue; goodness; commanding respect,05fb3.svg,14,일치
+徳,큰 덕,검토완료,,덕,덕 덕 / 큰 덕,구자체 德,4학년,14,1091,トク,,benevolence; virtue; goodness; commanding respect,05fb3.svg,14,일치
 漁,고기 잡을 어,자동,,어,고기 잡을 어 / 물고기 잡을 어,직접,4학년,14,1094,ギョ、リョウ,あさ.る,fishing; fishery,06f01.svg,14,일치
 熊,곰 웅,자동,,웅,곰 웅 / 빛날 웅,직접,4학년,14,1105,ユウ,くま,bear,0718a.svg,14,일치
 倉,곳집 창,자동,,창,곳집 창,직접,4학년,10,1114,ソウ,くら,godown; warehouse; storehouse; cellar; treasury,05009.svg,10,일치
@@ -616,7 +616,7 @@
 塩,소금 염,자동,,염,소금 염 / 절일 염 / 후렴 염,구자체 鹽,4학년,13,1148,エン,しお,salt,05869.svg,13,일치
 兆,조짐 조,자동,,조,조짐 조,직접,4학년,6,1174,チョウ,きざ.す、きざ.し,portent; 10**12; trillion; sign; omen; symptoms,05146.svg,6,일치
 祝,빌 축,자동,,축/주,빌 축 / 끊을 축 / 비로소 축,직접,4학년,9,1184,シュク、シュウ,いわ.う,celebrate; congratulate,0795d.svg,9,일치
-旗,깃발 기,자동,,기,깃발 기 / 기 기,직접,4학년,14,1190,キ,はた,flag; banner; standard,065d7.svg,14,일치
+旗,기 기,검토완료,,기,깃발 기 / 기 기,직접,4학년,14,1190,キ,はた,flag; banner; standard,065d7.svg,14,일치
 茨,가시나무 자,자동,,자,가시나무 자 / 납가새 자,직접,4학년,9,1203,シ、ジ,いばら、かや、くさぶき,briar; thorn,08328.svg,9,일치
 潟,개펄 석,자동,,석,개펄 석,직접,4학년,15,1204,セキ,かた、-がた,lagoon,06f5f.svg,15,일치
 衣,옷 의,자동,,의,옷 의 / 입을 의,직접,4학년,6,1214,イ、エ,ころも、きぬ、-ぎ,garment; clothes; dressing,08863.svg,6,일치
@@ -697,7 +697,7 @@
 境,지경 경,자동,,경,지경 경,직접,5학년,14,346,キョウ、ケイ,さかい,boundary; border; region,05883.svg,14,일치
 規,법 규,자동,,규,그림쇠 규 / 법 규,직접,5학년,11,349,キ,,standard; measure,0898f.svg,11,일치
 術,재주 술,자동,,술,재주 술 / 심술부릴 술 / 술법 술,직접,5학년,11,350,ジュツ,すべ,art; technique; skill; means; trick; resources; magic,08853.svg,11,일치
-護,지킬 호,자동,,호,지킬 호 / 보호할 호 / 감쌀 호 / 호위할 호,직접,5학년,20,351,ゴ,まも.る,safeguard; protect,08b77.svg,20,일치
+護,도울 호,검토완료,,호,지킬 호 / 보호할 호 / 감쌀 호 / 호위할 호,직접,5학년,20,351,ゴ,まも.る,safeguard; protect,08b77.svg,20,일치
 態,모양 태,자동,,태,모양 태 / 뜻 태,직접,5학년,14,353,タイ,わざ.と,attitude; condition; figure; appearance; voice (of verbs),0614b.svg,14,일치
 導,인도할 도,자동,,도,이끌 도 / 인도할 도,직접,5학년,15,354,ドウ,みちび.く,guidance; leading; conduct; usher,05c0e.svg,15,일치
 備,갖출 비,자동,,비,깆출 비 / 갖출 비,직접,5학년,12,356,ビ,そな.える、そな.わる、つぶさ.に,equip; provision; preparation,05099.svg,12,일치
@@ -754,7 +754,7 @@
 河,물 하,자동,,하,물 하,직접,5학년,8,663,カ,かわ,river,06cb3.svg,8,일치
 航,배 항,검토완료,,항,쌍배 항 / 배질할 항,직접,5학년,10,665,コウ,,navigate; sail; cruise; fly,0822a.svg,10,일치
 適,맞을 적,검토완료,,적/척,맞갖을 적 / 편안할 적 / 깨달을 적 / 시집갈 적 / 좇을 적 / 주장할 적 / 마침 적,직접,5학년,14,670,テキ,かな.う,suitable; occasional; rare; qualified; capable,09069.svg,14,일치
-婦,아내 부,자동,,부,아내 부 / 며느리 부,직접,5학년,11,671,フ,よめ,lady; woman; wife; bride,05a66.svg,11,일치
+婦,며느리 부,검토완료,,부,아내 부 / 며느리 부,직접,5학년,11,671,フ,よめ,lady; woman; wife; bride,05a66.svg,11,일치
 寄,부칠 기,자동,,기,부칠 기 / 붙여살 기,직접,5학년,11,673,キ,よ.る、-よ.り、よ.せる,draw near; stop in; bring near; gather; collect; send; forward,05bc4.svg,11,일치
 益,더할 익,자동,,익,더할 익,직접,5학년,10,674,エキ、ヤク,ま.す,benefit; gain; profit; advantage,076ca.svg,10,일치
 余,남을 여,자동,,여,남을 여 / 나라이름 여,구자체 餘,5학년,7,680,ヨ,あま.る、あま.り、あま.す、あんま.り,too much; myself; surplus; other; remainder,04f59.svg,7,일치
@@ -977,7 +977,7 @@
 胸,가슴 흉,자동,,흉,가슴 흉,직접,6학년,10,1144,キョウ,むね、むな-,bosom; breast; chest; heart; feelings,080f8.svg,10,일치
 砂,모래 사,자동,,사,모래 사,직접,6학년,9,1146,サ、シャ,すな,sand,07802.svg,9,일치
 誤,그르칠 오,자동,,오,그르칠 오 / 그릇할 오,직접,6학년,14,1150,ゴ,あやま.る、-あやま.る,mistake; err; do wrong; mislead,08aa4.svg,14,일치
-聖,성스러울 성,자동,,성,성스러울 성 / 성인 성 / 착할 성 / 통할 성 / 지극할 성,직접,6학년,13,1165,セイ、ショウ,ひじり,holy; saint; sage; master; priest,08056.svg,13,일치
+聖,성인 성,검토완료,,성,성스러울 성 / 성인 성 / 착할 성 / 통할 성 / 지극할 성,직접,6학년,13,1165,セイ、ショウ,ひじり,holy; saint; sage; master; priest,08056.svg,13,일치
 洗,씻을 세,자동,,세/선,조촐할 선 / 율이름 선 / 씻을 세 / 세수 그릇 세,직접,6학년,9,1168,セン,あら.う,wash; inquire into; probe,06d17.svg,9,일치
 尊,높을 존,자동,,존/준,존귀할 존 / 높을 존,직접,6학년,12,1181,ソン,たっと.い、とうと.い、たっと.ぶ、とうと.ぶ,revered; valuable; precious; noble; exalted,05c0a.svg,12,일치
 窓,창문 창,자동,,창,창문 창 / 창 창,직접,6학년,11,1186,ソウ、ス,まど、てんまど、けむだし,window; pane,07a93.svg,11,일치
@@ -1013,7 +1013,7 @@
 后,임금 후,자동,,후,임금 후,직접,6학년,6,1583,コウ、ゴ,きさき,empress; queen; after; behind; back; later,0540e.svg,6,일치
 班,나눌 반,자동,,반,나눌 반 / 벌려설 반,직접,6학년,10,1592,ハン,,squad; corps; unit; group,073ed.svg,10,일치
 詞,말 사,자동,,사,말 사 / 말씀 사,직접,6학년,12,1636,シ,ことば,part of speech; words; poetry,08a5e.svg,12,일치
-胃,위장 위,자동,,위,위장 위 / 밥통 위 / 별 이름 위 / 성씨 위,직접,6학년,9,1647,イ,,stomach; paunch; crop; craw,080c3.svg,9,일치
+胃,밥통 위,검토완료,,위,위장 위 / 밥통 위 / 별 이름 위 / 성씨 위,직접,6학년,9,1647,イ,,stomach; paunch; crop; craw,080c3.svg,9,일치
 寸,마디 촌,자동,,촌,치 촌 / 마디 촌 / 헤아릴 촌 / 조금 촌,직접,6학년,3,1669,スン,,measurement; tenth of a shaku; a little; small,05bf8.svg,3,일치
 机,책상 궤,검토완료,,궤,느티나무 궤 / 책상 궤,직접,6학년,6,1671,キ,つくえ,desk; table,0673a.svg,6,일치
 磁,자석 자,자동,,자,자석 자,직접,6학년,14,1686,ジ,,magnet; porcelain,078c1.svg,14,일치
@@ -1053,7 +1053,7 @@
 突,갑자기 돌,자동,,돌,갑자기 돌 / 부딪칠 돌,직접,중학 이상,8,521,トツ、カ,つ.く,stab; protruding; thrust; pierce; prick; collision; sudden,07a81.svg,8,일치
 請,청할 청,자동,,청,청할 청,직접,중학 이상,15,524,セイ、シン、ショウ,こ.う、う.ける,solicit; invite; ask,08acb.svg,15,일치
 攻,칠 공,자동,,공,칠 공,직접,중학 이상,7,532,コウ,せ.める,aggression; attack; criticize; polish,0653b.svg,7,일치
-督,살필 독,자동,,독,살필 독 / 감독할 독,직접,중학 이상,13,534,トク,,coach; command; urge; lead; supervise,07763.svg,13,일치
+督,감독할 독,검토완료,,독,살필 독 / 감독할 독,직접,중학 이상,13,534,トク,,coach; command; urge; lead; supervise,07763.svg,13,일치
 催,재촉할 최,자동,,최,재촉할 최 / 핍박할 최 / 일어날 최,직접,중학 이상,13,536,サイ,もよう.す、もよお.す,sponsor; hold (a meeting); give (a dinner),050ac.svg,13,일치
 及,미칠 급,자동,,급,미칠 급,직접,중학 이상,3,544,キュウ,およ.ぶ、およ.び、および、およ.ぼす,reach out; exert; exercise; cause,053ca.svg,3,일치
 湾,물굽이 만,자동,,만,물굽이 만,구자체 灣,중학 이상,12,545,ワン,いりえ,gulf; bay; inlet,06e7e.svg,12,일치
@@ -1214,7 +1214,7 @@
 診,볼 진,자동,,진,볼 진 / 진맥할 진,직접,중학 이상,12,1019,シン,み.る,checkup; seeing; diagnose; examine,08a3a.svg,12,일치
 詰,꾸짖을 힐,검토완료,,힐,물을 힐 / 힐문할 힐,직접,중학 이상,13,1020,キツ、キチ,つ.める、つ.め、-づ.め、つ.まる、つ.む,packed; close; pressed; reprove; rebuke; blame,08a70.svg,13,일치
 託,맡길 탁,자동,,탁,맡길 탁 / 부탁할 탁 / 핑계할 탁,직접,중학 이상,10,1021,タク,かこつ.ける、かこ.つ、かこ.つける,consign; requesting; entrusting with; pretend; hint,08a17.svg,10,일치
-撮,모을 촬,자동,,촬,모을 촬 / 머리 끄덩이 잡을 촬 / 당길 촬 / 비칠 촬 / 사진찍을 촬,직접,중학 이상,15,1023,サツ,と.る、つま.む、-ど.り,snapshot; take pictures,064ae.svg,15,일치
+撮,모을 촬,검토완료,일본어에서는 '사진 찍을'(撮影 촬영),촬,모을 촬 / 머리 끄덩이 잡을 촬 / 당길 촬 / 비칠 촬 / 사진찍을 촬,직접,중학 이상,15,1023,サツ,と.る、つま.む、-ど.り,snapshot; take pictures,064ae.svg,15,일치
 侵,범할 침,자동,,침,범할 침 / 침노할 침 / 습격할 침 / 흉작 침,직접,중학 이상,9,1025,シン,おか.す,encroach; invade; raid; trespass; violate,04fb5.svg,9,일치
 括,묶을 괄,자동,,괄,묶을 괄 / 헤아릴 괄,직접,중학 이상,9,1026,カツ,くく.る,fasten; tie up; arrest; constrict,062ec.svg,9,일치
 掛,걸 괘,자동,,괘,걸 괘,직접,중학 이상,11,1027,カイ、ケイ,か.ける、-か.ける、か.け、-か.け、-が.け、か.かる、-か.かる、-が.かる、か.かり、-が.かり、かかり、-がかり,hang; suspend; depend; arrive at; tax; pour,0639b.svg,11,일치
@@ -1405,7 +1405,7 @@
 潜,잠길 잠,검토완료,,잠,무자맥질할 잠 / 잠길 잠,구자체 潛,중학 이상,15,1329,セン,ひそ.む、もぐ.る、かく.れる、くぐ.る、ひそ.める,submerge; conceal; hide; lower (voice); hush,06f5c.svg,15,일치
 珍,보배 진,자동,,진,보배 진,직접,중학 이상,9,1330,チン,めずら.しい、たから,rare; curious; strange,073cd.svg,9,일치
 克,이길 극,자동,,극,이길 극,직접,중학 이상,7,1333,コク,か.つ,overcome; kindly; skillfully,0514b.svg,7,일치
-岳,높은 산 악,자동,,악,높은 산 악 / 큰산 악,구자체 嶽,중학 이상,8,1334,ガク,たけ,point; peak; mountain,05cb3.svg,8,일치
+岳,큰 산 악,검토완료,,악,높은 산 악 / 큰산 악,구자체 嶽,중학 이상,8,1334,ガク,たけ,point; peak; mountain,05cb3.svg,8,일치
 概,대개 개,자동,,개,평두목 개 / 절개 개 / 대강 개 / 거리낄 개 / 칠한 술통 개 / 대개 개,구자체 槪,중학 이상,14,1335,ガイ,おおむ.ね,outline; condition; approximation; generally,06982.svg,14,일치
 拘,잡을 구,자동,,구,잡을 구,직접,중학 이상,8,1336,コウ,かか.わる,arrest; seize; concerned; adhere to; despite,062d8.svg,8,일치
 黙,묵묵할 묵,자동,,묵,묵묵할 묵 / 고요할 묵 / 잠잠할 묵,구자체 默,중학 이상,15,1338,モク、ボク,だま.る、もだ.す,silence; become silent; stop speaking; leave as is,09ed9.svg,15,일치
@@ -1501,7 +1501,7 @@
 髪,터럭 발,자동,,발,터럭 발,구자체 髮,중학 이상,14,1474,ハツ,かみ,hair of the head,09aea.svg,14,일치
 忙,바쁠 망,자동,,망,바쁠 망,직접,중학 이상,6,1475,ボウ、モウ,いそが.しい、せわ.しい、おそ.れる、うれえるさま,busy; occupied; restless,05fd9.svg,6,일치
 盾,방패 순,자동,,순/돈,방패 순 / 벼슬이름 순,직접,중학 이상,9,1476,ジュン,たて,shield; escutcheon; pretext,076fe.svg,9,일치
-滝,젖을 롱,자동,,롱,젖을 롱 / 적실 롱,구자체 瀧,중학 이상,13,1478,ロウ、ソウ,たき,waterfall; rapids; cascade,06edd.svg,13,일치
+滝,비 올 롱,검토완료,일본어에서는 '폭포'(たき),롱,젖을 롱 / 적실 롱,구자체 瀧,중학 이상,13,1478,ロウ、ソウ,たき,waterfall; rapids; cascade,06edd.svg,13,일치
 軌,수레바퀴 사이 궤,자동,,궤,수레바퀴 사이 궤 / 바퀴굴데 궤,직접,중학 이상,9,1480,キ,,rut; wheel; track; model; way of doing,08ecc.svg,9,일치
 妨,방해할 방,자동,,방,방해할 방 / 거리낄 방,직접,중학 이상,7,1482,ボウ,さまた.げる,disturb; prevent; hamper; obstruct,059a8.svg,7,일치
 擦,문지를 찰,검토완료,,찰,뿌릴 찰 / 문지를 찰,직접,중학 이상,17,1485,サツ,す.る、す.れる、-ず.れ、こす.る、こす.れる,grate; rub; scratch; scrape; chafe; scour,064e6.svg,17,일치
@@ -1522,7 +1522,7 @@
 浪,물결 랑,자동,,랑/낭,물결 낭 / 물결 랑,직접,중학 이상,10,1508,ロウ,,wandering; waves; billows; reckless; unrestrained,06d6a.svg,10,일치
 亜,버금 아,자동,,아,버금 아,구자체 亞,중학 이상,7,1509,ア,つ.ぐ,Asia; rank next; come after; -ous,04e9c.svg,7,일치
 詐,속일 사,자동,,사,속일 사,직접,중학 이상,12,1511,サ,いつわ.る,lie; falsehood; deceive; pretend,08a50.svg,12,일치
-壇,제단 단,자동,,단,제단 단 / 제터 단,직접,중학 이상,16,1512,ダン、タン,,podium; stage; rostrum; terrace,058c7.svg,16,일치
+壇,단 단,검토완료,,단,제단 단 / 제터 단,직접,중학 이상,16,1512,ダン、タン,,podium; stage; rostrum; terrace,058c7.svg,16,일치
 勲,공 훈,자동,,훈,공 훈,구자체 勳,중학 이상,15,1513,クン,いさお,meritorious deed; merit,052f2.svg,15,일치
 魔,마귀 마,자동,,마,마귀 마,직접,중학 이상,21,1514,マ,,witch; demon; evil spirit,09b54.svg,21,일치
 酬,갚을 수,검토완료,,수,술 권할 수 / 갚을 수,직접,중학 이상,13,1515,シュウ、シュ、トウ,むく.いる,repay; reward; retribution,0916c.svg,13,일치
@@ -1547,7 +1547,7 @@
 召,부를 소,자동,,소/조,부를 소 / 청할 소 / 과부 소,직접,중학 이상,5,1540,ショウ,め.す,seduce; call; send for; wear; put on; ride in; buy; eat; drink; catch (cold),053ec.svg,5,일치
 欺,속일 기,자동,,기,속일 기,직접,중학 이상,12,1541,ギ,あざむ.く,deceit; cheat; delude,06b3a.svg,12,일치
 釣,낚시 조,자동,,조,낚시 조,직접,중학 이상,11,1542,チョウ,つ.る、つ.り、つ.り-,angling; fish; catch; allure; ensnare,091e3.svg,11,일치
-缶,두레박 관,자동,,관/부,두레박 관 / 물동이 관,구자체 罐,중학 이상,6,1543,カン,かま,tin can; container; jar radical (no. 121),07f36.svg,6,일치
+缶,두레박 관,검토완료,罐의 신자체. 일본어에서는 '캔·깡통',관/부,두레박 관 / 물동이 관,구자체 罐,중학 이상,6,1543,カン,かま,tin can; container; jar radical (no. 121),07f36.svg,6,일치
 粧,단장할 장,자동,,장,단장할 장,직접,중학 이상,12,1545,ショウ,,cosmetics; adorn (one's person),07ca7.svg,12,일치
 隻,외짝 척,검토완료,,척,새 한 마리 척 / 짝 척,직접,중학 이상,10,1546,セキ,,vessels; counter for ships; fish; birds; arrows; one of a pair,096bb.svg,10,일치
 葛,칡 갈,자동,,갈,칡 갈,직접,중학 이상,11,1547,カツ、カチ,つづら、くず,arrowroot; kudzu,0845b.svg,12,"일치 (상용한자표 자형 12획, KANJIDIC 대표값 11획)"
@@ -1763,7 +1763,7 @@
 紺,감색 감,자동,,감,감색 감 / 아청 감 / 보랏빛 감 / 연보라 감,직접,중학 이상,11,1825,コン,,dark blue; navy,07d3a.svg,11,일치
 慌,어리둥절할 황,검토완료,,황,어렴풋할 황 / 어리둥절할 황,직접,중학 이상,12,1826,コウ,あわ.てる、あわ.ただしい,disconcerted; be confused; lose one's head,0614c.svg,12,일치
 娯,즐길 오,검토완료,,오,즐거울 오,이체자 娛 (ZVariant),중학 이상,10,1827,ゴ,,recreation; pleasure,05a2f.svg,10,일치
-羅,그물 라,자동,,라/나,그물 라 / 새 그물 나 / 새그물 라,직접,중학 이상,19,1831,ラ,うすもの,gauze; thin silk; Rome; arrange; spread out,07f85.svg,19,일치
+羅,벌릴 라,검토완료,,라/나,그물 라 / 새 그물 나 / 새그물 라,직접,중학 이상,19,1831,ラ,うすもの,gauze; thin silk; Rome; arrange; spread out,07f85.svg,19,일치
 坊,동네 방,자동,,방,동네 방 / 고을이름 방,직접,중학 이상,7,1832,ボウ、ボッ,,boy; priest's residence; priest,0574a.svg,7,일치
 峡,골짜기 협,검토완료,,협,물 낀 두메 협 / 산이름 협,구자체 峽,중학 이상,9,1833,キョウ、コウ,はざま,gorge; ravine,05ce1.svg,9,일치
 俸,녹 봉,자동,,봉,녹 봉,직접,중학 이상,10,1834,ホウ,,stipend; salary,04ff8.svg,10,일치
@@ -1844,7 +1844,7 @@
 篤,도타울 독,자동,,독,도타울 독 / 두터울 독,직접,중학 이상,16,1942,トク,あつ.い,fervent; kind; cordial; serious; deliberate,07be4.svg,16,일치
 渇,목마를 갈,자동,,갈/걸,목마를 갈 / 급할 갈,구자체 渴,중학 이상,11,1944,カツ,かわ.く,thirst; dry up; parch,06e07.svg,11,일치
 俺,나 엄,검토완료,,엄/암,자기 엄 / 클 엄,직접,중학 이상,10,1946,エン,おれ、われ,I; myself,04ffa.svg,10,일치
-叔,아저씨 숙,자동,,숙,아저씨 숙 / 아재비 숙 / 주울 숙 / 어릴 숙 / 끝 숙,직접,중학 이상,8,1950,シュク,,uncle; youth,053d4.svg,8,일치
+叔,아재비 숙,검토완료,,숙,아저씨 숙 / 아재비 숙 / 주울 숙 / 어릴 숙 / 끝 숙,직접,중학 이상,8,1950,シュク,,uncle; youth,053d4.svg,8,일치
 雌,암컷 자,자동,,자,암컷 자,직접,중학 이상,14,1951,シ,め-、めす、めん,feminine; female,096cc.svg,14,일치
 堪,견딜 감,자동,,감,견딜 감 / 이길 감 / 맡을 감 / 하늘 감 / 산 모양이 기괴할 감,직접,중학 이상,12,1953,カン、タン,た.える、たま.る、こら.える、こた.える,withstand; endure; support; resist,0582a.svg,12,일치
 叙,펼 서,검토완료,,서,차례 서 / 베풀 서,구자체 敍,중학 이상,9,1954,ジョ,つい.ず、ついで,confer; relate; narrate; describe,053d9.svg,9,일치
@@ -2076,7 +2076,7 @@
 曖,희미할 애,자동,,애,희미할 애 / 흐릴 애,직접,중학 이상,17,,アイ,くら.い,dark; not clear,066d6.svg,17,일치
 朕,나 짐,자동,,짐,나 짐,직접,중학 이상,10,,チン,,majestic plural; imperial we,06715.svg,10,일치
 柵,울타리 책,자동,,책,울타리 책 / 울짱 책 / 우리 책,직접,중학 이상,9,,サク、サン,しがら.む、しがらみ、とりで、やらい,stockade; fence; weir; entwine around,067f5.svg,9,일치
-桁,차꼬 항,검토완료,,항/현,수갑 항 / 배다리 항 / 횃대 항 / 시렁 항 / 시렁 형 / 마개 형,직접,중학 이상,10,,コウ,けた,beam; girder; spar; unit or column (accounting),06841.svg,10,일치
+桁,차꼬 항,검토완료,일본어에서는 '도리·자릿수'(けた),항/현,수갑 항 / 배다리 항 / 횃대 항 / 시렁 항 / 시렁 형 / 마개 형,직접,중학 이상,10,,コウ,けた,beam; girder; spar; unit or column (accounting),06841.svg,10,일치
 梗,줄기 경,자동,,경,줄기 경 / 대개 경 / 곧을 경,직접,중학 이상,11,,コウ、キョウ,ふさぐ、やまにれ、おおむね,for the most part; close up; flower stem,06897.svg,11,일치
 楷,본보기 해,검토완료,,해,해나무 해 / 본뜰 해 / 해자 해 / 법 해,직접,중학 이상,13,,カイ,,square character style; correctness,06977.svg,13,일치
 毀,헐 훼,자동,,훼,헐 훼,구자체 毁 (수동),중학 이상,13,,キ,こぼ.つ、こわ.す、こぼ.れる、こわ.れる、そし.る、やぶ.る,break; destroy; censure; be chipped; be scratched; be broken; be ruined,06bc0.svg,13,일치
