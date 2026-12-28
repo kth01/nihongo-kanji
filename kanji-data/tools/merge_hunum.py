@@ -79,6 +79,14 @@ with open(os.path.join(SRC, "hanja.txt"), encoding="utf-8") as f:
             if g: huns.append(g)
         lh[ch].append((eum, huns, refs))
 
+# ---------- 위키낱말사전(영어판) 한국어 한자 훈음 ----------
+# extract_wiktionary_hunum.py 가 kaikki.org 추출본에서 만든 파일. 없으면 libhangul 만 쓴다.
+wk = {}
+wk_path = os.path.join(SRC, "wiktionary_hunum.json")
+if os.path.exists(wk_path):
+    wk = {ch: [tuple(x) for x in v] for ch, v in json.load(open(wk_path, encoding="utf-8")).items()}
+print("wiktionary hunum chars", len(wk))
+
 # 단어 속 읽기 빈도 (대표 음 고르기용)
 word_cnt = collections.Counter()
 with open(os.path.join(SRC, "hanja.txt"), encoding="utf-8") as f:
@@ -90,7 +98,8 @@ with open(os.path.join(SRC, "hanja.txt"), encoding="utf-8") as f:
 
 # Unihan 이 잇지 않는 신자체 → 정자 (libhangul 에 정자 훈음이 있는 것만 확인 후 추가)
 MANUAL = {"青": "靑", "清": "淸", "舎": "舍", "既": "旣", "闘": "鬪", "舗": "舖",
-          "閲": "閱", "姫": "姬", "尚": "尙", "毀": "毁"}
+          "閲": "閱", "姫": "姬", "尚": "尙", "毀": "毁",
+          "唇": "脣"}   # 唇: 한국에서는 따로 놀랄 진, 일본어에서는 脣(입술 순)의 뜻으로 쓴다
 
 def own_huns(ch): return any(h for _, h, _ in lh.get(ch, []))
 def follow(ch):
@@ -114,14 +123,25 @@ def dueum(e):
     if ini == 2 and y_like: out.add(mk(11))          # ㄴ → ㅇ
     return out
 
+VERB_FORM = re.compile(r"(?<!바)다$")   # 깎다·참다·볼록하다 (바다는 명사라 남긴다)
+
+def is_compat(ch):
+    """호환용 한자(社 U+FA4C 등): 모양만 같은 중복 코드라 구자체로 치지 않는다"""
+    o = ord(ch)
+    return 0xF900 <= o <= 0xFAFF or 0x2F800 <= o <= 0x2FA1F
+
 def resolve(c):
-    """(훈음을 가진 글자, 출처 설명) 또는 (None, None)"""
-    if has_huns(c): return c, "직접"
+    """(훈음을 가진 글자, 출처 설명) 또는 (None, None)
+
+    구자체를 먼저 본다. 芸(향풀 운)·証(간할 정)·予(나 여)처럼 신자체가 한국에서
+    다른 글자로 따로 쓰이면, 글자 그대로 찾으면 일본어와 상관없는 훈음이 나온다.
+    일본어에서 이 글자는 구자체(藝·證·豫)의 뜻으로 쓰이므로 구자체 훈음을 쓴다."""
     for v in uvar[c].get("kJapaneseOldVariant", []):
-        if has_huns(v): return v, f"구자체 {v}"
+        if v != c and not is_compat(v) and has_huns(v): return v, f"구자체 {v}"
     if c in MANUAL:
         t = follow(MANUAL[c])
         if t: return t, f"구자체 {MANUAL[c]} (수동)" + (f" → {t}" if t != MANUAL[c] else "")
+    if has_huns(c): return c, "직접"
     for _, _, refs in lh.get(c, []):
         for r in refs:
             if has_huns(r): return r, f"libhangul 참조 {r}"
@@ -132,8 +152,14 @@ def resolve(c):
 
 def eum_candidates(c, base):
     seen = []
-    for src in (kd.get(c, {}).get("ko", []), [e for e, _, _ in lh.get(c, [])] if not base else [], kd.get(base, {}).get("ko", []) if base else [],
-                uhangul.get(c, []), uhangul.get(base, []) if base else []):
+    if base and base != c:
+        # 구자체·이체자를 거쳐 찾았으면 그 글자의 음을 앞에 둔다 (芸 → 예 먼저, 운은 뒤)
+        srcs = (kd.get(base, {}).get("ko", []), uhangul.get(base, []),
+                kd.get(c, {}).get("ko", []), uhangul.get(c, []))
+    else:
+        srcs = (kd.get(c, {}).get("ko", []), [e for e, _, _ in lh.get(c, [])] if not base else [],
+                uhangul.get(c, []))
+    for src in srcs:
         for e in src:
             if e not in seen: seen.append(e)
     return seen
@@ -165,7 +191,19 @@ for c in joyo:
         prim = cands[0]
         huns = [h for e, hs in readings if canon[e] == prim for h in hs]
         common = [h for h in huns if not PROPER.match(h)] or huns
-        entry["hunum"] = f"{common[0]} {prim}"
+        # 대표 훈: 위키낱말사전 한국어 한자 훈음(대표 뜻 순서)이 있으면 그 음의 첫 훈,
+        # 없으면 libhangul 에서 고유명사가 아닌 첫 훈 (libhangul 은 뜻 순서가 대표 순서가 아님)
+        # "메/뫼" 처럼 여러 훈을 / 로 적은 것은 앞의 것, "깎다" 처럼 기본형으로 적은 것은 뺀다
+        wk_h = [h.split("/")[0].strip() for h, e in wk.get(base, []) + (wk.get(c, []) if c != base else [])
+                if (e == prim or e in dueum(prim) or prim in dueum(e)) and not VERB_FORM.search(h)]
+        if wk_h:
+            entry["hunum"] = f"{wk_h[0]} {prim}"
+            entry["hun_source"] = "위키낱말사전"
+            if entry["hunum"] not in entry["all_hunum"]:
+                entry["all_hunum"].insert(0, entry["hunum"])
+        else:
+            entry["hunum"] = f"{common[0]} {prim}"
+            entry["hun_source"] = "libhangul"
         entry["readings"] = {e: score[e] for e in cands}
         top = score[prim]
         multi = len(cands) > 1 and score[cands[1]] >= max(3, top * 0.2)

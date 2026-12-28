@@ -73,6 +73,11 @@ Creative Commons 저작자표시-동일조건변경허락 4.0 국제 (CC BY-SA 4
    Unicode and the Unicode Logo are registered trademarks of Unicode, Inc.
    in the U.S. and other countries.
 
+6. Wiktionary (영어판) 한국어 한자 항목 — 대표 훈 (답할 답, 제목 제 등)
+   Wiktionary 기여자들, https://en.wiktionary.org/
+   CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+   kaikki.org 추출본(https://kaikki.org/dictionary/Korean/)에서 글자별 훈음만 뽑아 썼어요.
+
 
 한국어 뜻에 대해
 ----------------
